@@ -323,12 +323,12 @@ const posts: BlogPost[] = [
   {
     slug: "solid-queue-vs-sidekiq",
     title: "Solid Queue vs Sidekiq: Should Your Rails App Migrate, and How",
-    seoTitle: "Solid Queue vs Sidekiq: Should You Migrate?",
+    seoTitle: "Solid Queue vs Sidekiq in Rails 8: When to Switch",
     description:
-      "Solid Queue vs Sidekiq for Rails background jobs: how each works, when a database-backed queue is enough, and how to migrate gradually without breaking jobs.",
+      "Solid Queue vs Sidekiq in Rails 8: Postgres/SQLite vs Redis, real infrastructure costs, and how to migrate queues without breaking background jobs.",
     eyebrow: "Ruby on Rails",
     publishedAt: "2026-10-07",
-    updatedAt: "2026-10-07",
+    updatedAt: "2026-11-17",
     readingMinutes: 7,
     intro:
       "Rails 8 made Solid Queue the default Active Job backend, and many teams now ask whether they should drop Sidekiq and Redis. The answer depends less on benchmarks than on your job volume, the Sidekiq features you use and how much infrastructure you want to run. This guide compares both and explains a migration that can be done queue by queue.",
@@ -574,15 +574,15 @@ const posts: BlogPost[] = [
   {
     slug: "ruby-3-2-end-of-life",
     title: "Ruby 3.2 End of Life: How to Upgrade a Rails App to Ruby 3.4",
-    seoTitle: "Ruby 3.2 End of Life: Upgrade to Ruby 3.4",
+    seoTitle: "Ruby 3.2 EOL (2026): Upgrade Rails to 3.4 Safely",
     description:
-      "Ruby 3.2 stopped receiving security fixes on March 31, 2026. What that means for a Rails app, whether to target Ruby 3.4 or 4.0, what breaks and a safe upgrade order.",
+      "Ruby 3.2 lost security fixes in March 2026 (and Rails 8.0 in November). Target Ruby 3.4 or 4.0, avoid breaking changes, and upgrade with zero downtime.",
     eyebrow: "Ruby on Rails",
     publishedAt: "2026-10-27",
-    updatedAt: "2026-10-27",
+    updatedAt: "2026-11-17",
     readingMinutes: 7,
     intro:
-      "Ruby 3.2 reached end of life on March 31, 2026. Your Rails app keeps running, but any new vulnerability in the interpreter or its default libraries will not be fixed for that version. If the app also runs Rails 8.0, which loses security patches on November 7, 2026, it is a good moment to plan both upgrades, one after the other. This guide explains which Ruby to target, what tends to break and in what order to do the work.",
+      "Ruby 3.2 reached end of life on March 31, 2026. Your Rails app keeps running, but any new vulnerability in the interpreter or its default libraries will not be fixed for that version. If the app also runs Rails 8.0, which stopped receiving security patches on November 7, 2026, it is a good moment to plan both upgrades, one after the other. This guide explains which Ruby to target, what tends to break and in what order to do the work.",
     sections: [
       {
         heading: "What end of life means for Ruby 3.2",
@@ -657,7 +657,7 @@ const posts: BlogPost[] = [
     title: "Is Rails More Secure Than PHP? What the 2025 Vulnerability Data Actually Shows",
     seoTitle: "Is Rails More Secure Than PHP? The 2025 Data",
     description:
-      "Rails vs PHP and WordPress security: what Patchstack's 2025 data shows, which protections Rails turns on by default and why the advantage ends when your version loses support.",
+      "Rails vs PHP/WordPress security: Patchstack 2025 data, built-in Rails protections, and why that edge vanishes once your version hits EOL.",
     eyebrow: "Ruby on Rails",
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
@@ -722,7 +722,7 @@ const posts: BlogPost[] = [
     title: "Rails Version Report: 2 in 3 Active Rails Repos Will Run an Unsupported Version After November 7",
     seoTitle: "Rails Version Report: Unsupported Rails in 2026",
     description:
-      "We read the Gemfile.lock of 395 active public Rails repositories. 47% already run a Rails version without security patches; when Rails 8.0 support ends on November 7, 2026, it becomes 66%.",
+      "We checked 395 active public Rails repos: 47% already ran an unsupported version, rising to 66% after Rails 8.0 EOL on November 7, 2026.",
     eyebrow: "Ruby on Rails",
     publishedAt: "2026-11-02",
     updatedAt: "2026-11-02",
@@ -979,17 +979,84 @@ const posts: BlogPost[] = [
       { href: "/us/blog/rails-8-0-to-8-1-upgrade", label: "Rails 8.0 to 8.1 upgrade guide" },
     ],
   },
+  {
+    slug: "deploying-rails-8-with-kamal",
+    title: "Deploying Rails 8 with Kamal 2: Zero-Downtime Setup, Pitfalls & Rollbacks",
+    seoTitle: "Deploying Rails 8 with Kamal 2: Zero-Downtime",
+    description:
+      "How Kamal 2 deploys Rails 8 with zero downtime via kamal-proxy, safe database migrations across releases, deploy_timeout pitfalls, and fast rollbacks.",
+    eyebrow: "Ruby on Rails",
+    publishedAt: "2026-11-17",
+    updatedAt: "2026-11-17",
+    readingMinutes: 7,
+    intro:
+      "Rails 8 ships with Kamal 2 as its default deployment tool, replacing PaaS lock-in with Docker containers on your own Linux servers. The promise is simple: zero-downtime deploys, automatic TLS via Let's Encrypt, and predictable hosting bills. In practice, teams upgrading from Capistrano or Heroku run into three predictable traps: database migrations that break the previous release mid-deploy, slow app boots hitting deploy_timeout, and missing rollback habits. This guide walks through how kamal-proxy handles traffic and what to configure before your first production push.",
+    sections: [
+      {
+        heading: "How kamal-proxy achieves zero-downtime deploys",
+        paragraphs: [
+          "On every deploy, Kamal builds your Docker image, pushes it to a registry, and starts the new container alongside the running one on the target host. Rather than stopping traffic, kamal-proxy sends HTTP healthcheck requests to the new container (by default GET /up, which Rails 8 includes out of the box).",
+          "Only after /up returns HTTP 200 does kamal-proxy switch incoming traffic to the new container. In-flight requests on the old container are given a grace period to finish before the old container stops. If the healthcheck fails or times out, traffic never moves and your users see zero errors.",
+        ],
+      },
+      {
+        heading: "The migration trap: two versions run at the same time",
+        paragraphs: [
+          "Because old and new containers overlap during the cutover — and because you may need to roll back — your database schema must be compatible with both releases at once. Running a destructive migration during deploy (such as dropping or renaming a column that the old container still queries) causes immediate 500 errors.",
+          "Treat breaking schema changes as a two-deploy sequence instead of a single migration:",
+        ],
+        ordered: true,
+        list: [
+          "Deploy 1: add the new column or table (nullable or with a default), and write to both columns if renaming.",
+          "Backfill existing rows in a background job or rake task once Deploy 1 is live.",
+          "Deploy 2: switch reads to the new column and add ignored_columns for the old one.",
+          "Deploy 3: drop the old column in a later migration after the previous code is completely gone.",
+        ],
+      },
+      {
+        heading: "Pitfalls that trip up production deploys",
+        paragraphs: [
+          "Most failed Kamal deploys are configuration mismatches rather than Docker bugs. Check these four items in config/deploy.yml before going live:",
+        ],
+        list: [
+          "deploy_timeout: the default healthcheck window can be too short for apps with heavy initializers or cold asset precompilation. If boot exceeds deploy_timeout, Kamal aborts the deploy and leaves the old version running — bump deploy_timeout when your app needs more startup headroom.",
+          "Database and Solid Queue separation: running Postgres on a dedicated host (or managed DB) keeps web host restarts clean. If you use SQLite with Solid Queue/Cache/Cable on a single server, make sure persistent volumes are mounted outside the container.",
+          "Secrets via .kamal/secrets: never bake credentials or RAILS_MASTER_KEY into the Dockerfile. Fetch them at deploy time from environment variables or a secret manager.",
+          "Asset digests and CDN caching: keep old fingerprinted assets available briefly or serve via Thruster/CDN so users with an open browser tab during a deploy do not hit 404s on JS/CSS chunks.",
+        ],
+      },
+      {
+        heading: "Fast rollbacks when something slips through",
+        paragraphs: [
+          "If a release passes /up but fails on a real business flow, Kamal lets you roll back to the previous image tag with kamal rollback <version> in seconds — without rebuilding Docker images. That only works cleanly if you kept migrations backward-compatible and did not delete the prior image tag from your registry.",
+          "Before migrating a production Rails 7 or 8 app off Heroku or an aging Capistrano setup, rehearse one full deploy-and-rollback cycle on a staging VPS so your team knows the exact commands under pressure.",
+        ],
+      },
+    ],
+    takeaways: [
+      "kamal-proxy only switches traffic after /up returns 200 and drains in-flight requests on the old container.",
+      "Keep database migrations backward-compatible across at least two releases so zero-downtime cutovers and rollbacks never break.",
+      "Tune deploy_timeout, isolate secrets in .kamal/secrets, and verify persistent storage for SQLite or uploaded files.",
+      "Test kamal rollback on staging before moving production traffic off Heroku or Capistrano.",
+    ],
+    related: [
+      { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting, upgrades & rescue services" },
+      { href: "/us/blog/solid-queue-vs-sidekiq", label: "Solid Queue vs Sidekiq in Rails 8: when to switch" },
+      { href: "/us/blog/rails-8-0-to-8-1-upgrade", label: "Upgrading from Rails 8.0 to 8.1: what to check" },
+      { href: "/us/agenda", label: "Book a 30-minute Rails architecture & upgrade review" },
+    ],
+  },
 ];
 
-// Las guías de Rails traen tráfico de Google pero nadie pasa a nada (GA4, oct-2026): Expiry Check bajo la intro.
-// `ref` por artículo para ver en /api/uso cuál convierte. Texto revisado el 10/11/2026 (8.0 ya sin soporte).
+// En 28 días de GA4/uso, el Expiry Check bajo la intro solo convirtió 2 veces.
+// Pasamos a CTA directo de segunda opinión gratuita sobre upgrades y presupuestos hacia /us/agenda.
 export const usBlogPosts: BlogPost[] = posts.map((post) =>
   post.eyebrow === "Ruby on Rails"
     ? {
         ...post,
         cta: {
-          href: `/us/rails-expiry-check?ref=blog-${post.slug}`,
-          label: "Rails 8.0 stopped getting security patches on November 7, 2026. Is your app affected? Check your Gemfile.lock in 10 seconds: free, and the file never leaves your browser.",
+          href: "/us/agenda",
+          label: "Planning a Rails or Ruby upgrade? Book a free 30-minute second opinion on your upgrade path, risky gems, or agency quote.",
         },
       }
     : post,

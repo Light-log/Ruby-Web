@@ -109,7 +109,7 @@ export const usServices = {
   },
   "ruby-on-rails-consulting": {
     label: "Ruby on Rails consulting",
-    title: "Ruby on Rails Consulting: Upgrades, Rescues & Development",
+    title: "Rails Consulting: Upgrades & App Rescues",
     description:
       "Senior Rails consultants for U.S. businesses. We upgrade apps stuck on end-of-life Rails versions, rescue legacy code, and ship features — without a rewrite.",
     eyebrow: "Ruby on Rails development",

@@ -800,7 +800,7 @@ export const blogPosts: BlogPost[] = [
     title: "¿Tu web en WordPress es segura? Lo que dicen los datos de 2025",
     seoTitle: "¿Tu web en WordPress es segura? Datos de 2025",
     description:
-      "En 2025 se publicaron 11.334 vulnerabilidades nuevas en el ecosistema WordPress y el 91 % estaba en plugins. Qué significa para la web de una pyme y qué revisar.",
+      "En 2025 hubo 11.334 vulnerabilidades en WordPress y el 91 % estuvo en plugins. Qué significa para la web de tu pyme y qué revisar hoy.",
     eyebrow: "Seguridad de aplicaciones",
     publishedAt: "2026-10-27",
     updatedAt: "2026-10-27",
@@ -943,6 +943,8 @@ export const blogPosts: BlogPost[] = [
     ],
     related: [
       { href: "/espana/integracion-api-sistemas", label: "Integración de APIs y sistemas para empresas en España" },
+      { href: "/blog/automatizar-facturas-con-ia", label: "Cómo automatizar facturas con IA hasta el ERP" },
+      { href: "/blog/automatizacion-procesos-administrativos-ejemplos", label: "Automatización administrativa: 7 ejemplos prácticos" },
       { href: "/blog/detectar-datos-duplicados-crm-erp-hojas-de-calculo", label: "Datos duplicados entre CRM, ERP y hojas de cálculo" },
       { href: "/blog/make-vs-n8n-vs-zapier", label: "Make, n8n o Zapier: cuál elegir" },
     ],
@@ -1073,9 +1075,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "verifactu-factura-electronica-que-exige-a-tu-software",
     title: "Prórroga de VeriFactu y Factura Electrónica: qué exige la ley a tu software de gestión",
-    seoTitle: "VeriFactu y Factura Electrónica: requisitos de software",
+    seoTitle: "VeriFactu y Factura Electrónica: qué exige la ley",
     description:
-      "Hacienda ajusta el calendario de VeriFactu hacia 2027/2028 para converger con la factura electrónica B2B. Qué requisitos técnicos exige a tu ERP o tienda y cómo adaptarlo.",
+      "Hacienda ajusta VeriFactu hacia 2027/2028 para converger con la factura electrónica B2B. Requisitos técnicos para tu ERP o tienda y cómo adaptarlo.",
     eyebrow: "Integración y normativa",
     publishedAt: "2026-11-14",
     updatedAt: "2026-11-14",
@@ -1137,6 +1139,7 @@ export const blogPosts: BlogPost[] = [
     related: [
       { href: "/espana/integracion-api-sistemas", label: "Servicios de integración de APIs y sistemas para empresas" },
       { href: "/espana/desarrollo-software-a-medida", label: "Desarrollo de software a medida y herramientas internas" },
+      { href: "/blog/automatizar-facturas-con-ia", label: "Cómo automatizar facturas con IA hasta el ERP" },
       { href: "/blog/integracion-erp-crm", label: "Integración de ERP y CRM: cómo conectar sistemas sin duplicar datos" },
       { href: "/blog/software-a-medida-o-ajustar-herramientas", label: "¿Software a medida o herramientas comerciales? Cómo decidir" },
     ],
@@ -1144,7 +1147,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "vulnerabilidades-criticas-plugins-wordpress-lista-comprobacion",
     title: "Vulnerabilidades críticas en plugins de WordPress: lista de comprobación para proteger tu web",
-    seoTitle: "Vulnerabilidades en WordPress: checklist de protección",
+    seoTitle: "WordPress: checklist contra vulnerabilidades",
     description:
       "Las recientes fallas de ejecución remota (RCE) en plugins populares como Elementor o ACF Pro. Cómo saber si tu web está expuesta y medidas de mitigación.",
     eyebrow: "Seguridad web",
