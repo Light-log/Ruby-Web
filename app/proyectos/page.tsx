@@ -83,8 +83,8 @@ const projects: Project[] = [
       "Derivación automática a agentes humanos cuando se necesita",
     ],
     image: "/RubyQ-refined.webp",
-    ctaHref: "https://q.devruby.org",
-    ctaLabel: "Ver plataforma",
+    ctaHref: "/contacto",
+    ctaLabel: "Solicitar demo",
   },
   {
     title: "Ekono",
@@ -133,8 +133,8 @@ const projects: Project[] = [
       "Filtros avanzados por ubicación y precio",
     ],
     image: "/Obelium.png",
-    ctaHref: "http://app.obelium.com/",
-    ctaLabel: "Ver proyecto",
+    ctaHref: "/contacto",
+    ctaLabel: "Consultar caso",
   },
   {
     title: "Altum Legal",
@@ -181,8 +181,8 @@ const projects: Project[] = [
       "Panel web para equipos, actividad, personal y empresa",
     ],
     image: "/Check.png",
-    ctaHref: "https://mcheck.devruby.org/",
-    ctaLabel: "Ver plataforma",
+    ctaHref: "/contacto",
+    ctaLabel: "Solicitar demo",
   },
 ];
 

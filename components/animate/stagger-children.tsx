@@ -49,12 +49,10 @@ export function StaggerChildren({
       {React.Children.map(children, (child) => (
         <motion.div
           variants={{
-            hidden: { opacity: 0, x: d.x, y: d.y, filter: "blur(4px)" },
+            hidden: { x: d.x * 0.4, y: d.y * 0.4 },
             visible: {
-              opacity: 1,
               x: 0,
               y: 0,
-              filter: "blur(0px)",
               transition: { duration: 0.6, ease: [0.21, 0.99, 0.24, 1] },
             },
           }}

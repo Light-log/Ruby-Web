@@ -23,8 +23,7 @@ export function Services() {
           if (entry.isIntersecting) {
             anime({
               targets: cards,
-              opacity: [0, 1],
-              translateY: [30, 0],
+              translateY: [20, 0],
               scale: [0.97, 1],
               delay: anime.stagger(80),
               duration: 700,
@@ -68,7 +67,7 @@ export function Services() {
           {serviceSlugs.map((slug) => {
             const it = servicesCatalog[slug];
             return (
-              <div key={slug} data-svc className="opacity-0">
+              <div key={slug} data-svc>
                 <ShineBorder className="h-full">
                   <Link href={`/servicios/${slug}`} className="group block h-full">
                     <Card className="h-full p-7 transition-all duration-300 group-hover:border-black/12 group-hover:shadow-card-hover group-hover:-translate-y-1">

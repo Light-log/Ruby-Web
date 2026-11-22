@@ -51,8 +51,7 @@ export function Process() {
           if (entry.isIntersecting) {
             anime({
               targets: cards,
-              opacity: [0, 1],
-              translateX: [-30, 0],
+              translateX: [-20, 0],
               delay: anime.stagger(150),
               duration: 800,
               easing: "easeOutCubic",
@@ -93,7 +92,7 @@ export function Process() {
 
         <div ref={ref} className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {steps.map((step) => (
-            <div key={step.num} data-step className="opacity-0">
+            <div key={step.num} data-step>
               <Card className="group h-full p-7 transition-all duration-300 hover:border-black/12 hover:shadow-card-hover hover:-translate-y-1">
                 <div className="flex items-center justify-between mb-6">
                   <span className="font-display text-4xl text-crimson/15 group-hover:text-crimson/30 transition-colors duration-300">

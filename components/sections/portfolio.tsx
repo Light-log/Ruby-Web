@@ -37,8 +37,8 @@ const projects: Project[] = [
       "Plataforma SaaS que unifica WhatsApp, Telegram, Instagram, Messenger, TikTok y web en un solo panel, con un constructor visual de flujos de IA sin código y derivación a agentes humanos.",
     tags: ["SaaS", "IA", "Omnicanal", "No-Code"],
     image: "/RubyQ-refined.webp",
-    ctaHref: "https://q.devruby.org",
-    ctaLabel: "Ver plataforma",
+    ctaHref: "/contacto",
+    ctaLabel: "Solicitar demo",
   },
   {
     title: "Ekono",
@@ -69,8 +69,8 @@ const projects: Project[] = [
       "Plataforma web donde las funerarias publican sus servicios y los clientes comparan opciones en tiempo real con filtros avanzados y mensajería directa.",
     tags: ["Web App", "Marketplace", "Filtros", "Chat"],
     image: "/Obelium.png",
-    ctaHref: "http://app.obelium.com/",
-    ctaLabel: "Ver proyecto",
+    ctaHref: "/contacto",
+    ctaLabel: "Consultar caso",
   },
   {
     title: "Altum Legal",
@@ -99,8 +99,8 @@ const projects: Project[] = [
       "Solución conectada para programar alertas nativas en equipos médicos, registrar acciones de mantenimiento y consultar equipos, escaneos QR, personal y actividad desde un panel web.",
     tags: ["Windows", "Web app", "Medical", "QR"],
     image: "/Check.png",
-    ctaHref: "https://mcheck.devruby.org/",
-    ctaLabel: "Ver plataforma",
+    ctaHref: "/contacto",
+    ctaLabel: "Solicitar demo",
   },
   {
     title: "Tu próximo proyecto",

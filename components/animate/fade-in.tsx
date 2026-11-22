@@ -34,8 +34,8 @@ export function FadeIn({
     <motion.div
       ref={ref}
       className={cn(className)}
-      initial={{ opacity: 0, y: 18, filter: "blur(6px)" }}
-      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : undefined}
+      initial={{ y: 12 }}
+      animate={inView ? { y: 0 } : undefined}
       transition={{ duration: 0.7, ease: [0.21, 0.99, 0.24, 1], delay }}
     >
       {children}
