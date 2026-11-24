@@ -1043,7 +1043,71 @@ const posts: BlogPost[] = [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting, upgrades & rescue services" },
       { href: "/us/blog/solid-queue-vs-sidekiq", label: "Solid Queue vs Sidekiq in Rails 8: when to switch" },
       { href: "/us/blog/rails-8-0-to-8-1-upgrade", label: "Upgrading from Rails 8.0 to 8.1: what to check" },
+      { href: "/us/blog/multi-tenant-saas-rails-8", label: "Multi-tenant SaaS in Rails 8: isolation patterns and risks" },
       { href: "/us/agenda", label: "Book a 30-minute Rails architecture & upgrade review" },
+    ],
+  },
+  {
+    slug: "multi-tenant-saas-rails-8",
+    title: "Multi-Tenant SaaS in Rails 8: Row-Level Scoping, Schemas & Isolation Risks",
+    seoTitle: "Multi-Tenant SaaS in Rails 8: Patterns & Risks",
+    description:
+      "Compare row-level scoping, PostgreSQL schemas, and database-per-tenant in Rails 8. Prevent tenant leaks in ActiveJob, ActionCable, and Active Storage.",
+    eyebrow: "Ruby on Rails",
+    publishedAt: "2026-11-24",
+    updatedAt: "2026-11-24",
+    readingMinutes: 8,
+    intro:
+      "Multi-tenancy looks simple in a Rails prototype until a background job emails the wrong customer or a cache key serves another company's report. In Rails 8, teams usually choose between three database isolation models: shared tables with a tenant_id column, PostgreSQL schemas per tenant, or a separate database per tenant. The right choice depends less on preference and more on tenant count, compliance requirements, and how strictly you enforce tenant context outside HTTP requests.",
+    sections: [
+      {
+        heading: "Three isolation models and when each fits",
+        paragraphs: [
+          "Every multi-tenant Rails architecture trades operational simplicity against isolation strength. Picking the wrong one early either slows down every migration or creates a painful rewrite when enterprise customers ask for data isolation.",
+        ],
+        list: [
+          "Row-level scoping (shared database, tenant_id column): the default fit for most B2B SaaS apps with hundreds or thousands of tenants. Migrations run once, connection pools stay small, and analytics across tenants are straightforward — provided every query is scoped.",
+          "Schema-per-tenant (PostgreSQL schemas): keeps tenant tables separated inside one database, but migrations must run across every schema and connection pooling becomes harder once you pass a few hundred active tenants.",
+          "Database-per-tenant (Rails multi-DB or SQLite per tenant): strongest isolation for regulated industries or enterprise plans with custom retention, at the cost of per-tenant provisioning, backups, and rolling schema migrations.",
+        ],
+      },
+      {
+        heading: "Enforcing tenant context safely in Rails 8",
+        paragraphs: [
+          "If you use row-level scoping, never rely on developers remembering .where(account: current_account) on every controller action. Set the active tenant once at the boundary (subdomain, path prefix, or authenticated session) using ActiveSupport::CurrentAttributes, and make unscoped queries fail loudly in development and test.",
+          "Avoid broad default_scope traps that silently break joins or admin reports. Instead, pair explicit tenant associations with database-level composite foreign keys (account_id, record_id) or PostgreSQL Row-Level Security (RLS) so even a raw SQL query cannot cross tenant boundaries.",
+        ],
+      },
+      {
+        heading: "Where tenant leaks actually happen",
+        paragraphs: [
+          "Most real-world multi-tenant bugs do not happen inside standard controller requests — they happen where HTTP middleware never runs:",
+        ],
+        list: [
+          "ActiveJob and Solid Queue: background jobs execute outside the request lifecycle. Serialize tenant_id explicitly in job arguments (or middleware) and restore Current.account before querying anything.",
+          "Rails.cache and Solid Cache: include the tenant identifier in every cache key. A shared key like 'dashboard/stats' leaks metrics across accounts immediately.",
+          "Active Storage and file exports: authorize every blob download against the current tenant and avoid predictable public URLs for private PDFs or CSV exports.",
+          "ActionCable and Turbo Streams: scope every broadcast channel name by tenant ID and verify tenant membership inside Connection#connect and Channel#subscribed.",
+        ],
+      },
+      {
+        heading: "Testing isolation before enterprise audits",
+        paragraphs: [
+          "Add a dedicated isolation test suite that seeds two tenants in every run and asserts that Tenant A cannot read, update, export, or trigger background jobs on Tenant B's IDs. When enterprise buyers send security questionnaires, automated tenant-isolation tests and PostgreSQL RLS policies are concrete proof rather than promises.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Start with row-level scoping plus strict tenant boundaries unless compliance requires schema or database-per-tenant isolation.",
+      "Back up application-level scoping with composite keys or PostgreSQL Row-Level Security so missed scopes cannot leak data.",
+      "Audit non-HTTP entry points first: ActiveJob/Solid Queue, cache keys, ActionCable streams, and Active Storage downloads.",
+      "Maintain a two-tenant automated test suite that runs on every pull request.",
+    ],
+    related: [
+      { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting, architecture & security reviews" },
+      { href: "/us/blog/deploying-rails-8-with-kamal", label: "Deploying Rails 8 with Kamal 2: zero-downtime setup" },
+      { href: "/us/blog/rails-8-authentication-vs-devise", label: "Rails 8 built-in authentication vs Devise" },
+      { href: "/us/application-security-audit", label: "Application security audit for SaaS & Rails apps" },
     ],
   },
 ];
@@ -1055,7 +1119,7 @@ export const usBlogPosts: BlogPost[] = posts.map((post) =>
     ? {
         ...post,
         cta: {
-          href: "/us/agenda",
+          href: `/us/agenda?origen=blog-${post.slug}`,
           label: "Planning a Rails or Ruby upgrade? Book a free 30-minute second opinion on your upgrade path, risky gems, or agency quote.",
         },
       }

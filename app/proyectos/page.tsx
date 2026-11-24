@@ -71,6 +71,23 @@ const projects: Project[] = [
     ctaLabel: "Ver RDX",
   },
   {
+    title: "RubyPass",
+    subtitle: "Venta de entradas con QR y cobro de mensualidades en Venezuela",
+    description:
+      "Plataforma para organizadores de eventos, academias y gimnasios: cobro con pago móvil a tasa BCV, Zelle, Binance o PayPal, verificación directa, entradas con QR único y control de acceso en puerta.",
+    tags: ["PHP", "MySQL", "Eventos", "QR", "Pagos"],
+    highlights: [
+      "Página de venta con tu marca, cupos por tipo de entrada y tasa BCV automática",
+      "Confirmación manual de pagos con alertas de referencias repetidas",
+      "Escáner QR en puerta contra servidor para evitar entradas duplicadas",
+      "Gestión de suscripciones y mensualidades para academias y gimnasios",
+    ],
+    image: "/RubyPass.webp",
+    imageFit: "contain",
+    ctaHref: "https://pass.devruby.org",
+    ctaLabel: "Ver RubyPass",
+  },
+  {
     title: "RubyQ",
     subtitle: "Bots de IA omnicanal para atención al cliente",
     description:

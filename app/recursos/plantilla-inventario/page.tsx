@@ -12,7 +12,7 @@ import { breadcrumbList } from "@/lib/structured-data";
 import { ogImages } from "@/lib/seo";
 
 const URL_ = "https://devruby.org/recursos/plantilla-inventario";
-const title = "Plantilla de control de inventario en Excel que te dice cuándo dejar Excel";
+const title = "Plantilla de inventario en Excel con semáforo";
 const description =
   "Inventario en Excel con una pestaña que revisa 5 señales y se pone en verde, ámbar o rojo. Funciona en Excel, LibreOffice y Google Sheets.";
 

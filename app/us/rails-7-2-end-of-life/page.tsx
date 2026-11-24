@@ -3,7 +3,7 @@ import { RailsEolPage } from "@/components/sections/rails-eol";
 import { ogImages } from "@/lib/seo";
 
 const URL_ = "https://devruby.org/us/rails-7-2-end-of-life";
-const title = "Rails 7.2 end of life: it no longer gets security patches";
+const title = "Rails 7.2 End of Life: Upgrade Path to 8.1";
 const description =
   "Rails 7.2 stopped receiving security patches on August 9, 2026. What that means for apps still on 7.2 and how to plan the upgrade path to 8.1.";
 

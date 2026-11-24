@@ -3,9 +3,9 @@ import { RailsEolPage } from "@/components/sections/rails-eol";
 import { ogImages } from "@/lib/seo";
 
 const URL_ = "https://devruby.org/us/rails-8-0-end-of-life";
-const title = "Rails 8.0 end of life (November 7, 2026): what to do now";
+const title = "Rails 8.0 End of Life: What to Do Now";
 const description =
-  "Rails 8.0 stopped receiving security patches on November 7, 2026 (bug fixes ended May 7). The last 8.0 release is 8.0.5.2. What that means for your app and how to move to 8.1.";
+  "Rails 8.0 stopped getting security patches on Nov 7, 2026 (final release 8.0.5.2). See what that means for your app and how to upgrade to 8.1.";
 
 export const metadata: Metadata = {
   title,

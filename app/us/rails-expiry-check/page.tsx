@@ -11,7 +11,7 @@ import { breadcrumbList } from "@/lib/structured-data";
 import { ogImages } from "@/lib/seo";
 
 const URL_ = "https://devruby.org/us/rails-expiry-check";
-const title = "Rails Expiry Check: when does your Rails version stop getting security patches?";
+const title = "Rails Expiry Check: Check Your EOL Patch Date";
 const description =
   "Paste your Gemfile.lock and see when your Rails and Ruby versions stop receiving security patches. Runs in your browser; nothing is uploaded.";
 
