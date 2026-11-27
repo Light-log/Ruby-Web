@@ -50,7 +50,7 @@ const copy = {
       { href: "/us#solutions", label: "Services" },
       { href: "/us/rails-expiry-check", label: "Rails Expiry Check" },
       { href: "/us/blog", label: "Guides" },
-      { href: "/us/agenda", label: "Book a discovery call" },
+      { href: "/us/contact", label: "Get a written quote" },
       { href: "/", label: "Español" },
     ],
     serviceLinks: usServiceSlugs.map((slug) => ({ href: `/us/${slug}`, label: usServices[slug].label })),

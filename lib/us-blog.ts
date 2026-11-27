@@ -18,7 +18,7 @@ export const usBlogCopy: BlogCopy = {
   heading: ["Practical guides for", "teams that run on software"],
   intro:
     "What we walk through with clients before a project starts: how to upgrade a Rails application safely, where AI actually removes work, and how to keep automation under control. No invented numbers or generic promises.",
-  agendaHref: "/us/agenda",
+  agendaHref: "/us/contact",
   t: {
     read: "Read guide",
     back: "Back to guides",
@@ -29,11 +29,11 @@ export const usBlogCopy: BlogCopy = {
     more: "More guides",
     caseTitle: "Facing a similar situation?",
     caseText:
-      "Tell us about the application, the systems involved, and the outcome you need. We will review it in a 30-minute discovery call.",
-    ctaTitle: "Want to review your case with context?",
+      "Tell us about your Rails/Ruby version, codebase, or workflow. We reply by email within 24 hours with a clear scope and fixed price—no sales calls.",
+    ctaTitle: "Need a written plan or second opinion?",
     ctaText:
-      "Share the codebase, workflow, or systems involved and the result you need. We will use the call to decide a practical next step.",
-    cta: "Book a discovery call",
+      "Share your Rails/Ruby version, codebase context, or another agency's quote. We reply by email within 24 hours with scope, risks, and a fixed price. No sales calls required.",
+    cta: "Get a written estimate",
   },
 };
 
@@ -107,7 +107,7 @@ const posts: BlogPost[] = [
       { href: "/us/rails-8-0-end-of-life", label: "Rails 8.0 end of life (November 7, 2026): what to do now" },
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/application-security-audit", label: "Application security audit" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -179,7 +179,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ai-workflow-automation", label: "AI workflow automation services" },
       { href: "/us/workflow-automation", label: "Workflow automation services" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -252,7 +252,7 @@ const posts: BlogPost[] = [
       { href: "/us/rails-8-0-end-of-life", label: "Rails 8.0 end of life (November 7, 2026): what to do now" },
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/blog/rails-7-to-8-upgrade-guide", label: "Rails 7 to 8 upgrade guide" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -317,7 +317,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/blog/rails-7-to-8-upgrade-guide", label: "Rails 7 to 8 upgrade guide" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -382,7 +382,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/blog/rails-7-to-8-upgrade-guide", label: "Rails 7 to 8 upgrade guide" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -444,7 +444,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/application-security-audit", label: "Application security audit" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -500,7 +500,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/application-security-audit", label: "Application security audit" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -568,7 +568,7 @@ const posts: BlogPost[] = [
     related: [
       { href: "/us/ruby-on-rails-consulting", label: "Ruby on Rails consulting and development" },
       { href: "/us/custom-internal-tools", label: "Custom internal tools" },
-      { href: "/us/agenda", label: "Book a 30-minute discovery call" },
+      { href: "/us/contact", label: "Request a free written estimate (24h, no calls)" },
     ],
   },
   {
@@ -1044,7 +1044,7 @@ const posts: BlogPost[] = [
       { href: "/us/blog/solid-queue-vs-sidekiq", label: "Solid Queue vs Sidekiq in Rails 8: when to switch" },
       { href: "/us/blog/rails-8-0-to-8-1-upgrade", label: "Upgrading from Rails 8.0 to 8.1: what to check" },
       { href: "/us/blog/multi-tenant-saas-rails-8", label: "Multi-tenant SaaS in Rails 8: isolation patterns and risks" },
-      { href: "/us/agenda", label: "Book a 30-minute Rails architecture & upgrade review" },
+      { href: "/us/contact", label: "Request a free written Rails architecture & upgrade estimate (24h)" },
     ],
   },
   {
@@ -1110,17 +1110,85 @@ const posts: BlogPost[] = [
       { href: "/us/application-security-audit", label: "Application security audit for SaaS & Rails apps" },
     ],
   },
+  {
+    // Datos y método: Ruby-Sociales-y-Marketing/resultados/2026-11-26-post-eol-rails/
+    slug: "rails-8-0-eol-follow-up-november-2026",
+    title: "Three Weeks After Rails 8.0 EOL: 63.5% of Active Rails Repos Are Still Unsupported",
+    seoTitle: "Rails 8.0 EOL Follow-Up: 63.5% Still Unsupported",
+    description:
+      "Three weeks after Rails 8.0 EOL and the Nov 4 security release, we re-checked 395 active Rails repos: 63.5% are unsupported and only 14.9% are patched.",
+    eyebrow: "Ruby on Rails",
+    publishedAt: "2026-11-26",
+    updatedAt: "2026-11-26",
+    readingMinutes: 6,
+    intro:
+      "On November 2, 2026, we checked 395 active public Rails repositories and found that 65.8% would lose security support once Rails 8.0 reached end of life on November 7. Two days later, the Rails team shipped 21 security advisories in 8.0.5.2 and 8.1.4.1—including a critical Active Storage issue. Nearly three weeks later, on November 26, we re-read the Gemfile.lock of the exact same 395 repositories to see how many teams actually upgraded.",
+    sections: [
+      {
+        heading: "The short answer: almost nobody moved off Rails 8.0",
+        paragraphs: [
+          "Across the 395 repositories, 251 (63.5%) are still running an unsupported Rails series (8.0 or older), barely down from the 260 (65.8%) we projected before November 7. Only 144 repositories (36.5%) are on a supported series today: 141 on Rails 8.1 and 3 tracking 8.2.",
+          "The Rails 8.0 cohort tells the clearest story. Out of 75 repositories that were on Rails 8.0 on November 2, only 2 upgraded to Rails 8.1 by November 26 (2.7%). Another 2 applied the final 8.0.5.2 security patch. The remaining 71 repositories—94.7% of the Rails 8.0 cohort—are still sitting on unpatched, end-of-life Rails 8.0.",
+        ],
+        list: [
+          "Unsupported series (< 8.1): 251 of 395 (63.5%), down from 260 (65.8%) on November 2.",
+          "Supported series (8.1 or 8.2): 144 of 395 (36.5%).",
+          "Patched against the November 4 advisories (8.0.5.2+, 8.1.4.1+, or 8.2+): 62 of 395 (15.7%), up from 7 (1.8%) on release day.",
+          "Both supported AND patched (8.1.4.1+ or 8.2+): only 59 of 395 (14.9%).",
+        ],
+      },
+      {
+        heading: "Even on Rails 8.1, 60% still missed the November 4 security patch",
+        paragraphs: [
+          "Staying on a supported minor series does not protect an application if patch releases are not deployed. Out of the 141 repositories running Rails 8.1 on November 26, only 56 (39.7%) had updated to 8.1.4.1 or newer. The other 85 repositories (60.3%) are on Rails 8.1—one bundle update away from the fix—yet remain unpatched three weeks after 21 advisories became public.",
+          "Larger, more active projects fared better, though half still lag behind. Among repositories with 50 or more GitHub stars (n = 220), 115 (52.3%) are on an unsupported series and 55 (25.0%) are both supported and patched.",
+        ],
+      },
+      {
+        heading: "What happened to apps already below Rails 8.0",
+        paragraphs: [
+          "Of the 185 repositories that were already on Rails 7.2 or older on November 2, only 7 made the jump to Rails 8.1 (3.8%) and 1 moved to Rails 8.0 (which is now also end of life). In total, 64 of the 395 repositories (16.2%) bumped their Rails version at all between November 2 and November 26.",
+          "The version breakdown on November 26 shows how long old branches linger: Rails 8.2 (3), 8.1 (141), 8.0 (74), 7.2 (42), 7.1 (36), 7.0 (26), 6.1 (27), 6.0 (6), 5.2 (16), and 5.1 or older (24).",
+        ],
+      },
+      {
+        heading: "Why teams stall—and how to break the deadlock",
+        paragraphs: [
+          "In practice, Rails upgrades stall for two reasons: teams bundle the Rails bump with a Ruby upgrade or feature work, or they postpone it until a security questionnaire or compliance audit forces an emergency sprint. Moving from Rails 8.0 to 8.1 is one of the smallest minor upgrades in recent Rails history—most of the friction comes from outdated gems or missing test coverage rather than Rails itself.",
+          "If your app is still on Rails 8.0 or 7.2, treat the upgrade as a standalone, fixed-scope task: check your exact Ruby and Rails support dates, run the test suite with deprecation warnings enabled, upgrade Ruby first if you are on 3.2, and move one minor Rails version at a time.",
+        ],
+      },
+      {
+        heading: "Method and limits",
+        paragraphs: [
+          "We re-fetched the default-branch Gemfile.lock of the exact 395 public GitHub repositories sampled on November 2, 2026 (non-fork, non-archived Ruby repositories with at least 5 stars and commits in the prior 12 months). A public repository's default branch does not always match what runs in production, and some gems pin Rails for test suites. We do not publish individual repository names.",
+        ],
+      },
+    ],
+    takeaways: [
+      "Three weeks after Rails 8.0 EOL, 251 of 395 active Rails repos (63.5%) remain on an unsupported series.",
+      "94.7% of the Rails 8.0 cohort (71 of 75) has neither upgraded to 8.1 nor applied the final 8.0.5.2 patch.",
+      "Only 59 of 395 repos (14.9%) are both on a supported series and patched against the November 4 advisories.",
+      "Even on Rails 8.1, 60.3% (85 of 141) have not applied the 8.1.4.1 security release yet.",
+    ],
+    related: [
+      { href: "/us/blog/rails-version-report-november-2026", label: "Baseline report: Rails Version Report (November 2, 2026)" },
+      { href: "/us/blog/rails-security-release-november-2026", label: "November 4 Rails security release: Active Storage & 21 advisories" },
+      { href: "/us/blog/rails-8-0-to-8-1-upgrade", label: "Rails 8.0 to 8.1 upgrade guide" },
+      { href: "/us/rails-expiry-check", label: "Check your Gemfile.lock with Rails Expiry Check" },
+      { href: "/us/contact", label: "Request a free written upgrade estimate (24h, no calls)" },
+    ],
+  },
 ];
 
-// En 28 días de GA4/uso, el Expiry Check bajo la intro solo convirtió 2 veces.
-// Pasamos a CTA directo de segunda opinión gratuita sobre upgrades y presupuestos hacia /us/agenda.
+// CTA directo asíncrono por escrito hacia /us/contact (sin llamadas comerciales).
 export const usBlogPosts: BlogPost[] = posts.map((post) =>
   post.eyebrow === "Ruby on Rails"
     ? {
         ...post,
         cta: {
-          href: `/us/agenda?origen=blog-${post.slug}`,
-          label: "Planning a Rails or Ruby upgrade? Book a free 30-minute second opinion on your upgrade path, risky gems, or agency quote.",
+          href: `/us/contact?origen=blog-${post.slug}`,
+          label: "Planning a Rails or Ruby upgrade? Get a free written scope & fixed estimate by email in 24h — no sales calls.",
         },
       }
     : post,

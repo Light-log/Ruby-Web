@@ -152,7 +152,7 @@ export function BlogIndexView({ copy, posts }: { copy: BlogCopy; posts: BlogPost
           <h2 className="font-display text-3xl text-ivory md:text-4xl">{copy.t.caseTitle}</h2>
           <p className="mx-auto mt-4 max-w-2xl text-ivory-dim">{copy.t.caseText}</p>
           <div className="mt-8 flex justify-center">
-            <Link href={copy.agendaHref} data-track="agenda">
+            <Link href={copy.agendaHref} data-track={copy.agendaHref.startsWith("/us/contact") ? "contact" : "agenda"}>
               <Button as="span" size="lg">
                 {copy.t.cta} <ArrowRight className="h-4 w-4" />
               </Button>
@@ -218,7 +218,7 @@ export function BlogPostView({ copy, post, posts }: { copy: BlogCopy; post: Blog
             {post.cta && (
               <Link
                 href={post.cta.href}
-                data-track="agenda"
+                data-track={post.cta.href.startsWith("/us/contact") ? "contact" : "agenda"}
                 className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-crimson/15 bg-crimson/5 p-5 font-semibold text-crimson-dark transition-colors hover:border-crimson/30"
               >
                 {post.cta.label} <ArrowRight className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -295,7 +295,7 @@ export function BlogPostView({ copy, post, posts }: { copy: BlogCopy; post: Blog
               <h2 className="font-display text-2xl text-ivory md:text-3xl">{copy.t.ctaTitle}</h2>
               <p className="mx-auto mt-4 max-w-xl text-ivory-dim">{copy.t.ctaText}</p>
               <div className="mt-8 flex justify-center">
-                <Link href={copy.agendaHref} data-track="agenda">
+                <Link href={copy.agendaHref} data-track={copy.agendaHref.startsWith("/us/contact") ? "contact" : "agenda"}>
                   <Button as="span" size="lg">
                     {copy.t.cta} <ArrowRight className="h-4 w-4" />
                   </Button>

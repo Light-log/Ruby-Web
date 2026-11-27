@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ogImages } from "@/lib/seo";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
@@ -9,9 +8,9 @@ import { Card } from "@/components/ui/card";
 import { Clock, Shield, FileText, Headphones } from "lucide-react";
 
 const URL_ = "https://devruby.org/us/contact";
-const title = "Contact";
+const title = "Get a Written Estimate";
 const description =
-  "Talk to DEVRUBY about a Rails upgrade, a web application, an API integration, workflow automation or a security audit. We reply within one business day.";
+  "Request a free written scope and fixed estimate for a Rails upgrade, web application, API integration, or security audit. We reply by email within 24 hours—no sales calls.";
 
 export const metadata: Metadata = {
   title,
@@ -43,19 +42,15 @@ export default function USContactPage() {
           <FadeIn>
             <div className="mx-auto mb-16 max-w-3xl text-center">
               <h1 className="font-display text-4xl tracking-tight text-ivory md:text-6xl">
-                Contact <span className="gradient-text">DEVRUBY</span>
+                Get a written <span className="gradient-text">scope in 24h</span>
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-ivory-dim">
-                Tell us what your business needs: a Rails upgrade, a web application, an API, an internal system,
-                automating a manual process or auditing the security of an existing application. We reply within one
-                business day with an honest read on whether we are a fit.
+                Tell us your Rails/Ruby version, what needs upgrading or building, or send another agency&apos;s quote
+                for a free second opinion. We reply by email within one business day with a clear scope and fixed
+                estimate—no sales calls required.
               </p>
               <p className="mt-4 text-ivory-muted">
-                We work remotely with companies in the U.S., Spain and Latin America. If you prefer to talk it through,{" "}
-                <Link href="/us/agenda" className="font-semibold text-crimson hover:text-crimson-dark">
-                  book a 30-minute call
-                </Link>
-                .
+                We work async-first remotely with U.S. businesses, keeping every technical decision documented in writing.
               </p>
             </div>
           </FadeIn>

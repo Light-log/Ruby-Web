@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CalendarDays, CheckCircle2, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarDays, CheckCircle2, MessageCircle } from "lucide-react";
 import { Navbar } from "@/components/sections/navbar";
 import { Footer } from "@/components/sections/footer";
 import { Button } from "@/components/ui/button";
@@ -45,6 +46,21 @@ export default function USAgendaPage() {
           </div>
 
           <Card className="mx-auto mt-12 max-w-3xl p-7 md:p-10">
+            <div className="mb-8 rounded-2xl border border-crimson/15 bg-crimson/5 p-5">
+              <p className="text-sm font-semibold text-ivory">Prefer no sales calls? Start async by email.</p>
+              <p className="mt-1 text-sm text-ivory-dim">
+                Most U.S. teams send their Rails/Ruby version or project specs first and get a written scope and fixed
+                estimate within 24 hours.
+              </p>
+              <Link
+                href="/us/contact?origen=agenda"
+                data-track="contact"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-crimson hover:text-crimson-dark"
+              >
+                Get a written estimate in 24h <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
             <h2 className="font-display text-2xl text-ivory">What we can cover</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {topics.map((topic) => (

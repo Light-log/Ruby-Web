@@ -16,7 +16,7 @@ test("booking configuration only accepts HTTPS URLs", () => {
   assert.match(source, /url\.protocol === "https:"/);
   assert.match(source, /"https:\/\/cal\.com\/devruby\/30min"/);
   assert.match(source, /usBookingUrl: "https:\/\/cal\.com\/devruby\/discovery-call"/);
-  assert.match(fs.readFileSync("components/sections/us-service-page.tsx", "utf8"), /bookingUrl\(site\.usBookingUrl\)/);
+  assert.match(fs.readFileSync("components/sections/us-service-page.tsx", "utf8"), /href=\{`\/us\/contact\?origen=service-\$\{slug\}`\}/);
   assert.match(source, /return null/);
 });
 
@@ -372,4 +372,13 @@ test("U.S. blog reuses the shared views, is in English and links to real pages",
   for (const route of ["app/blog/page.tsx", "app/us/blog/page.tsx"]) {
     assert.match(fs.readFileSync(route, "utf8"), /BlogIndexView/);
   }
+});
+
+test("U.S. primary CTAs route to async written contact instead of live video calls", () => {
+  assert.match(fs.readFileSync("components/sections/navbar.tsx", "utf8"), /href: "\/us\/contact"/);
+  assert.match(fs.readFileSync("components/sections/footer.tsx", "utf8"), /href: "\/us\/contact"/);
+  assert.match(fs.readFileSync("lib/us-blog.ts", "utf8"), /agendaHref: "\/us\/contact"/);
+  assert.match(fs.readFileSync("lib/us-blog.ts", "utf8"), /href: `\/us\/contact\?origen=blog-\$\{post\.slug\}`/);
+  assert.match(fs.readFileSync("app/us/page.tsx", "utf8"), /href="\/us\/contact"/);
+  assert.match(fs.readFileSync("app/us/agenda/page.tsx", "utf8"), /href="\/us\/contact\?origen=agenda"/);
 });

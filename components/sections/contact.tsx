@@ -41,32 +41,32 @@ const copy = {
   // /us/contact. La API responde en español: en inglés se muestra un error propio.
   en: {
     sendError: "We could not send your message. Please try again or email soporte@devruby.org.",
-    sent: "We received your message. We will review the context and reply through the channel you gave us to agree on the next step.",
+    sent: "We received your request. We will review the details and reply by email within one business day with a clear written next step.",
     networkError: "Network error. Please try again.",
-    badge: "Contact",
-    heading: ["Tell us about your", "technical challenge"],
-    intro: "Share the context of your operation and the systems involved, so we can tell whether we are the right team to help.",
+    badge: "Async scoping · No sales calls",
+    heading: ["Share your", "technical details"],
+    intro: "Send your Rails/Ruby version, workflow, or another agency's quote. We reply by email within 24 hours—no sales calls required.",
     name: ["Name", "Your name"],
     company: ["Company (optional)", "Your company"],
-    email: ["Email", "you@company.com"],
+    email: ["Work email", "you@company.com"],
     phone: ["Phone (optional)", "+1 ..."],
-    message: ["Message", "Tell us the goal, the current process and the systems involved."],
-    required: "We only ask for what we need to reply. Name, email and message are required.",
+    message: ["Rails/Ruby version or project details", "Example: Rails 7.2 / Ruby 3.2 app needing upgrade, API integration, or second opinion on an agency quote."],
+    required: "Only name, work email, and message are required. Everything stays confidential.",
     consent: ["I have read and accept the", "Privacy Policy (in Spanish)", "and the processing of my data to answer my request."],
     sending: "Sending...",
-    submit: "Send message",
+    submit: "Send — get written reply in 24h",
     phoneLabel: "Phone",
     locationLabel: "Location",
     location: "Remote \u2022 Spain, U.S. and Latin America",
-    bookTitle: "Prefer to talk live?",
-    bookText: "Pick whichever next step is easiest for you.",
-    agendaHref: "/us/agenda",
-    agenda: "See available times",
+    bookTitle: "Prefer direct email or chat?",
+    bookText: "We work async-first by email or WhatsApp—no 30-minute sales calls needed.",
+    agendaHref: "mailto:soporte@devruby.org?subject=Written%20estimate%20request%20(US)",
+    agenda: "Email us directly",
     whatsApp: site.usWhatsAppUrl,
   },
 };
 
-/** `origin` fijo (p. ej. "us") manda sobre `?origen=` de la URL. */
+/** `origin` fijo (p. ej. "us") se combina con `?origen=` de la URL para conservar el artículo o servicio. */
 export function Contact({ lang = "es", origin }: { lang?: "es" | "en"; origin?: string }) {
   const t = copy[lang];
   const [status, setStatus] = React.useState<Status>("idle");
@@ -79,6 +79,7 @@ export function Contact({ lang = "es", origin }: { lang?: "es" | "en"; origin?: 
 
     const form = e.currentTarget;
     const fd = new FormData(form);
+    const urlOrigin = new URLSearchParams(window.location.search).get("origen");
 
     const payload = {
       name: String(fd.get("name") ?? ""),
@@ -88,7 +89,7 @@ export function Contact({ lang = "es", origin }: { lang?: "es" | "en"; origin?: 
       message: String(fd.get("message") ?? ""),
       hp: String(fd.get("hp") ?? ""),
       consent: fd.get("consent") === "on",
-      origin: origin ?? new URLSearchParams(window.location.search).get("origen") ?? "sitio-web",
+      origin: urlOrigin ? (origin ? `${origin}:${urlOrigin}` : urlOrigin) : (origin ?? "sitio-web"),
     };
 
     try {
@@ -257,7 +258,11 @@ export function Contact({ lang = "es", origin }: { lang?: "es" | "en"; origin?: 
                   {t.bookText}
                 </p>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <Link href={t.agendaHref} data-track="agenda"><Button as="span" className="w-full">{t.agenda}</Button></Link>
+                  {t.agendaHref.startsWith("mailto:") ? (
+                    <a href={t.agendaHref} data-track="contact"><Button as="span" className="w-full">{t.agenda}</Button></a>
+                  ) : (
+                    <Link href={t.agendaHref} data-track="agenda"><Button as="span" className="w-full">{t.agenda}</Button></Link>
+                  )}
                   <a href={t.whatsApp} target="_blank" rel="noreferrer" data-track="whatsapp"><Button as="span" variant="outline" className="w-full">WhatsApp</Button></a>
                 </div>
               </div>

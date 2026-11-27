@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/ui/magnetic";
 import { Menu, X } from "lucide-react";
 import * as React from "react";
-import { site } from "@/lib/site";
 
 const copy = {
   es: {
@@ -25,7 +24,7 @@ const copy = {
     openMenu: "Abrir menú",
     closeMenu: "Cerrar menú",
   },
-  // Rutas /us: el lector llega desde Google a guías en inglés. /agenda está en español, así que la cita va directa a Cal.com.
+  // Rutas /us: el lector llega desde Google a guías en inglés; contacto asíncrono por escrito en /us/contact.
   en: {
     home: "/us",
     tagline: "TECHNOLOGY SOLUTIONS",
@@ -35,9 +34,9 @@ const copy = {
       { href: "/us/blog", label: "Guides" },
     ],
     cta: {
-      href: `${site.usBookingUrl}?utm_source=devruby.org&utm_medium=organic&utm_campaign=us`,
-      label: "Book a discovery call",
-      track: "booking",
+      href: "/us/contact",
+      label: "Get a written quote",
+      track: "contact",
     },
     openMenu: "Open menu",
     closeMenu: "Close menu",
