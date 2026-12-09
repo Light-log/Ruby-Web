@@ -397,3 +397,14 @@ test("agent-ready: content signals, llms.txt, markdown negotiation and schema gr
     assert.match(layout, new RegExp(`"@type": "${type}"`));
   }
 });
+
+test("agent-ready: MCP server card points at a real read-only MCP endpoint", () => {
+  const card = JSON.parse(fs.readFileSync("public/.well-known/mcp/server-card.json", "utf8"));
+  assert.equal(card.serverInfo.name, "devruby");
+  assert.ok(card.serverInfo.version);
+  assert.equal(card.transport.endpoint, "https://devruby.org/mcp");
+  assert.deepEqual(Object.keys(card.capabilities), ["tools"]);
+  const route = fs.readFileSync("app/mcp/route.ts", "utf8");
+  for (const method of ["initialize", "tools/list", "tools/call", "ping"]) assert.match(route, new RegExp(`"${method}"`));
+  assert.match(fs.readFileSync("app/llms.txt/route.ts", "utf8"), /@\/lib\/llms/);
+});

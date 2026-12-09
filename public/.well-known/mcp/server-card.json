@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "devruby",
+    "title": "DEVRUBY",
+    "version": "1.0.0"
+  },
+  "description": "Servidor MCP público y de solo lectura de DEVRUBY LLC: resumen de servicios, campañas, artículos y contacto de devruby.org.",
+  "websiteUrl": "https://devruby.org",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://devruby.org/mcp"
+  },
+  "remotes": [{ "type": "streamable-http", "url": "https://devruby.org/mcp" }],
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "authentication": { "required": false },
+  "tools": [
+    {
+      "name": "get_site_overview",
+      "description": "Devuelve en Markdown el resumen de DEVRUBY: servicios, páginas clave, artículos y contacto."
+    }
+  ]
+}
