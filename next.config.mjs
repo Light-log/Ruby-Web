@@ -59,6 +59,13 @@ const nextConfig = {
         ],
       },
       {
+        // RFC 8288: anuncia a los agentes la versión Markdown (llms.txt) de la portada.
+        source: "/",
+        headers: [
+          { key: "Link", value: '</llms.txt>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/markdown"' },
+        ],
+      },
+      {
         // HSTS solo para el dominio raíz: `includeSubDomains` obligaría a HTTPS
         // en subdominios de Hostinger que no controlamos desde aquí.
         source: "/:path*",

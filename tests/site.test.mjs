@@ -382,3 +382,18 @@ test("U.S. primary CTAs route to async written contact instead of live video cal
   assert.match(fs.readFileSync("app/us/page.tsx", "utf8"), /href="\/us\/contact"/);
   assert.match(fs.readFileSync("app/us/agenda/page.tsx", "utf8"), /href="\/us\/contact\?origen=agenda"/);
 });
+
+test("agent-ready: content signals, llms.txt, markdown negotiation and schema graph", () => {
+  assert.match(fs.readFileSync("public/robots.txt", "utf8"), /^Content-Signal: search=yes, ai-input=yes, ai-train=no$/m);
+  assert.match(fs.readFileSync("app/llms.txt/route.ts", "utf8"), /text\/markdown/);
+  const middleware = fs.readFileSync("middleware.ts", "utf8");
+  assert.match(middleware, /text\/markdown/);
+  assert.match(middleware, /\/llms\.txt/);
+  const config = fs.readFileSync("next.config.mjs", "utf8");
+  assert.match(config, /rel="alternate"; type="text\/markdown"/);
+  assert.match(middleware, /Vary", "Accept"/);
+  const layout = fs.readFileSync("app/layout.tsx", "utf8");
+  for (const type of ["Organization", "WebSite", "ProfessionalService", "OfferCatalog"]) {
+    assert.match(layout, new RegExp(`"@type": "${type}"`));
+  }
+});

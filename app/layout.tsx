@@ -4,6 +4,7 @@ import "animate.css";
 import type { Metadata, Viewport } from "next";
 import { Open_Sans, Oswald } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { servicesCatalog, serviceSlugs } from "@/lib/services-catalog";
 import { Spotlight } from "@/components/ui/spotlight";
 import { ConsentBanner } from "@/components/ui/consent-banner";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
@@ -79,18 +80,10 @@ export const metadata: Metadata = {
 };
 
 function JsonLd() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    // `@id` estable: el bloque se repite en todas las páginas, y sin un
-    // identificador Google trata cada copia como una entidad distinta.
-    "@id": "https://devruby.org/#organization",
-    name: "DEVRUBY LLC",
-    alternateName: "DEVRUBY",
-    url: "https://devruby.org",
-    logo: "https://devruby.org/logo.png",
-    description:
-      "Software a medida, automatización de procesos, integraciones API y auditorías técnicas de seguridad para empresas.",
+  // `@id` estables: el bloque se repite en todas las páginas, y sin un
+  // identificador Google trata cada copia como una entidad distinta.
+  const org = { "@id": "https://devruby.org/#organization" };
+  const contact = {
     email: "soporte@devruby.org",
     telephone: "+584164118747",
     address: {
@@ -101,16 +94,64 @@ function JsonLd() {
       addressRegion: "NM",
       addressCountry: "US",
     },
-    areaServed: ["ES", "US", "VE", "Latinoamérica"],
-    knowsLanguage: ["es", "en"],
-    serviceType: [
-      "Custom Software Development",
-      "Workflow Automation",
-      "API Integration Services",
-      "Application Security Audits",
+  };
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        ...org,
+        name: "DEVRUBY",
+        legalName: "DEVRUBY LLC",
+        url: "https://devruby.org",
+        logo: "https://devruby.org/logo.png",
+        foundingDate: "2026-07-21",
+        ...contact,
+        sameAs: ["https://www.linkedin.com/company/devruby"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://devruby.org/#website",
+        url: "https://devruby.org",
+        name: "DEVRUBY",
+        inLanguage: ["es", "en"],
+        publisher: org,
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://devruby.org/#business",
+        name: "DEVRUBY LLC",
+        url: "https://devruby.org",
+        image: "https://devruby.org/og-devruby.jpg",
+        description:
+          "Software a medida, automatización de procesos, integraciones API y auditorías técnicas de seguridad para empresas.",
+        ...contact,
+        parentOrganization: org,
+        areaServed: ["ES", "US", "VE", "Latinoamérica"],
+        knowsLanguage: ["es", "en"],
+        serviceType: [
+          "Custom Software Development",
+          "Workflow Automation",
+          "API Integration Services",
+          "Application Security Audits",
+        ],
+        priceRange: "$$",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Servicios de DEVRUBY",
+          itemListElement: serviceSlugs.map((slug) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: servicesCatalog[slug].title,
+              description: servicesCatalog[slug].description,
+              url: `https://devruby.org/servicios/${slug}`,
+              provider: org,
+            },
+          })),
+        },
+      },
     ],
-    priceRange: "$$",
-    sameAs: ["https://www.linkedin.com/company/devruby"],
   };
 
   return (
