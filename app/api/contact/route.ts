@@ -1,6 +1,6 @@
 // app/api/contact/route.ts
 import { NextRequest, NextResponse } from "next/server";
-import nodemailer from "nodemailer";
+import { sendToMailbox } from "@/lib/mail";
 
 export const runtime = "nodejs";
 
@@ -95,19 +95,8 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const host = mustEnv("SMTP_HOST");
-    const port = Number(mustEnv("SMTP_PORT"));
-    const user = mustEnv("SMTP_USER");
-    const pass = mustEnv("SMTP_PASS");
-    const from = mustEnv("SMTP_FROM");
+    const token = mustEnv("MAIL_API_TOKEN");
     const to = mustEnv("CONTACT_TO");
-
-    const transporter = nodemailer.createTransport({
-      host,
-      port,
-      secure: port === 465,
-      auth: { user, pass },
-    });
 
     const sourceLabel =
       origin === "espana" ? " [España]" : origin === "us" || origin.startsWith("us:") ? " [U.S.]" : "";
@@ -129,7 +118,7 @@ export async function POST(req: NextRequest) {
       <div style="font-family:ui-sans-serif,system-ui,Segoe UI,Roboto,Arial">
         <h2 style="margin:0 0 12px">Nuevo contacto</h2>
         <p><b>Nombre:</b> ${name}</p>
-        <p><b>Email:</b> ${email}</p>
+        <p><b>Email:</b> <a href="mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent("Re: tu mensaje a DEVRUBY")}">${email}</a> (responde desde este enlace)</p>
         <p><b>Empresa:</b> ${company || "-"}</p>
         <p><b>Teléfono:</b> ${phone || "-"}</p>
         <p><b>Origen:</b> ${origin || "sitio-web"}</p>
@@ -139,14 +128,7 @@ export async function POST(req: NextRequest) {
       </div>
     `;
 
-    await transporter.sendMail({
-      from,
-      to,
-      replyTo: email,
-      subject,
-      text,
-      html,
-    });
+    await sendToMailbox(token, to, { subject, text, html });
 
     return NextResponse.json({ ok: true });
   } catch (e) {

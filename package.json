@@ -6,8 +6,7 @@
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "start": "next start"
   },
   "dependencies": {
     "@types/three": "^0.185.0",
@@ -20,7 +19,6 @@
     "lucide-react": "^0.469.0",
     "motion": "^12.42.2",
     "next": "^15.5.31",
-    "nodemailer": "^10.6.11",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwind-merge": "^2.5.4",
@@ -31,20 +29,15 @@
     "@types/d3-geo": "^3.1.1",
     "@types/d3-shape": "^3.1.8",
     "@types/node": "^20.12.12",
-    "@types/nodemailer": "^8.0.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "autoprefixer": "^10.4.20",
-    "eslint": "^8.57.0",
-    "eslint-config-next": "^15.5.31",
     "postcss": "^8.5.26",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.5.4"
   },
   "overrides": {
-    "brace-expansion": "^5.0.9",
     "postcss": "$postcss",
-    "sharp": "^0.35.4",
-    "js-yaml": "^4.3.2"
+    "sharp": "^0.35.4"
   }
 }

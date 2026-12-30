@@ -65,7 +65,7 @@ Aplicar a nivel de campaña en concordancia de frase: `empleo`, `trabajo`, `suel
 ## Lanzamiento técnico
 
 1. En el hosting, desactivar las opciones de **sitio estático** y **SPA** y quitar la configuración Nginx destinada a `index.html`. El proyecto debe arrancar con `npm run start`, no con `nginx:alpine`, porque necesita rutas server-rendered y `/api/contact`.
-2. Configurar `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` y `CONTACT_TO`; enviar un formulario de prueba y confirmar su recepción.
+2. Configurar `MAIL_API_TOKEN` y `CONTACT_TO`; enviar un formulario de prueba y confirmar su recepción.
 3. Verificar que `https://devruby.org/sitemap.xml` sirve las rutas nuevas y enviarlo desde la propiedad correcta de Search Console.
 4. Comprobar en modo de vista previa de GA4 que los eventos aparecen solo tras aceptar analítica.
 5. Solicitar indexación de `/espana` y de las cuatro páginas de servicio. No usar redirecciones por IP ni crear páginas de ciudades sin contenido propio.

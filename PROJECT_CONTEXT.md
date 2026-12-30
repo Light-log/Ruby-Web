@@ -102,10 +102,9 @@ Se mantuvo la línea 15.x de Next (`eslint-config-next` acompaña a 15.5.25) y l
 vuelve a cero también con `--omit=dev`. Verificado con `tsc` limpio, 20/20
 tests, `next build` con 33 rutas y `npm ci --dry-run`.
 
-Pendiente conocido, preexistente: **no hay configuración de ESLint en el repo**,
-por lo que `npm run lint` abre el asistente interactivo de `next lint` en vez de
-analizar. Además `next lint` desaparece en Next 16. Falta decidir la config y
-migrar a la CLI de ESLint.
+**30/12/2026:** el formulario envía por la Mail API de Hostinger (`lib/mail.ts`) con `MAIL_API_TOKEN` y `CONTACT_TO`; ya no usa
+SMTP ni `nodemailer`, así que cambiar la clave de soporte@ no lo rompe. La API no admite Reply-To: se responde desde el enlace del aviso.
+Se quitaron `eslint` y `eslint-config-next` (nunca tuvieron configuración y traían 13 avisos). `npm audit` completo: 0.
 
 Verificación tras la actualización: `tsc --noEmit` limpio, `next build` genera
 las 25 rutas, los 11 tests de `tests/site.test.mjs` pasan, y con el servidor de
