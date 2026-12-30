@@ -66,10 +66,16 @@ const nextConfig = {
         ],
       },
       {
+        // Sin MIME sniffing, sin incrustar en otras webs y sin filtrar rutas al salir.
         // HSTS solo para el dominio raíz: `includeSubDomains` obligaría a HTTPS
         // en subdominios de Hostinger que no controlamos desde aquí.
         source: "/:path*",
-        headers: [{ key: "Strict-Transport-Security", value: "max-age=31536000" }],
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+        ],
       },
     ];
   },

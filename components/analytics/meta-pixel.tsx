@@ -4,7 +4,7 @@ import * as React from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 
-/** Conjunto de datos «DEVRUBY Web» del negocio Devruby en Meta. */
+/** Conjunto de datos "DEVRUBY Web" del negocio Devruby en Meta. */
 export const META_PIXEL_ID = "2628770170895951";
 
 declare global {

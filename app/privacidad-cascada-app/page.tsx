@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Política de Privacidad - Cascada App",
   description:
-    "Política de privacidad de Cascada App, desarrollada por Consultora Ruby.",
+    "Política de privacidad de Cascada App, desarrollada por DEVRUBY LLC.",
   robots: {
     index: false,
     follow: false,
@@ -27,7 +27,7 @@ const sections = [
     body: (
       <p>
         Cascada App es una aplicación móvil de gestión de distribución
-        desarrollada por <strong>Consultora Ruby</strong> para uso interno de
+        desarrollada por <strong>DEVRUBY LLC</strong> (antes Consultora Ruby) para uso interno de
         Helados Cascada y sus distribuidores. Esta política describe cómo
         recopilamos, usamos y protegemos la información de los usuarios.
       </p>
@@ -165,13 +165,14 @@ const sections = [
     body: (
       <ul>
         <li>
-          <strong>Empresa:</strong> Consultora Ruby
+          <strong>Empresa:</strong> DEVRUBY LLC
         </li>
         <li>
-          <strong>Correo:</strong> consultoraruby@gmail.com
+          <strong>Correo:</strong>{" "}
+          <a href="mailto:soporte@devruby.org">soporte@devruby.org</a>
         </li>
         <li>
-          <strong>País:</strong> Venezuela
+          <strong>País:</strong> Estados Unidos (Nuevo México)
         </li>
       </ul>
     ),
@@ -185,7 +186,7 @@ export default function PrivacidadCascadaAppPage() {
         <div className="mb-8 flex items-center gap-4">
           <Image
             src="/logo-mark.webp"
-            alt="Consultora Ruby"
+            alt="DEVRUBY"
             width={56}
             height={56}
             priority
@@ -193,22 +194,22 @@ export default function PrivacidadCascadaAppPage() {
           />
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-crimson">
-              Consultora Ruby
+              DEVRUBY LLC
             </p>
             <p className="mt-1 text-sm text-ivory-muted">Cascada App</p>
           </div>
         </div>
 
         <div className="mb-10 border-b border-black/10 pb-8">
-          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
-            Última actualización: 16 de mayo de 2025
+          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
+            Última actualización: 30 de diciembre de 2026
           </p>
           <h1 className="font-display text-4xl uppercase leading-tight text-ivory sm:text-5xl">
             Política de Privacidad
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ivory-dim">
             Documento de privacidad para Cascada App, aplicación móvil de gestión
-            de distribución desarrollada por Consultora Ruby.
+            de distribución desarrollada por DEVRUBY LLC.
           </p>
         </div>
 
@@ -229,7 +230,7 @@ export default function PrivacidadCascadaAppPage() {
         </Card>
 
         <footer className="py-8 text-center text-xs text-ivory-muted">
-          © 2025 Consultora Ruby. Todos los derechos reservados.
+          © 2026 DEVRUBY LLC. Todos los derechos reservados.
         </footer>
       </section>
     </main>

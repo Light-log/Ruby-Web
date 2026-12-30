@@ -50,7 +50,7 @@ export function spainAlternates(slug = ""): NonNullable<Metadata["alternates"]> 
  * español y compiten por la misma intención (medí 55 % y 48 % de solape de
  * trigramas frente a un 38 % de base entre hermanas de plantilla), así que la
  * landing geográfica enlaza al servicio general para que Google distinga cuál
- * responde a la consulta con modificador «España» y cuál a la genérica.
+ * responde a la consulta con modificador "España" y cuál a la genérica.
  */
 const generalServiceBySpainSlug: Record<string, string> = {
   "desarrollo-software-a-medida": "desarrollo-de-software",

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { Cookie, ShieldCheck, BarChart3, Megaphone, Check } from "lucide-react";
 import { ConversionEvents } from "@/components/analytics/conversion-events";
@@ -24,6 +25,46 @@ type StoredConsent = Prefs & {
 
 const NONE: Prefs = { analytics: false, marketing: false };
 const ALL: Prefs = { analytics: true, marketing: true };
+
+/** Rutas en inglés; las políticas enlazadas solo existen en español. */
+const ENGLISH_PATH = /^\/(us|quotelio)(\/|$)/;
+
+const COPY = {
+  es: {
+    title: "Tu privacidad nos importa",
+    intro:
+      "Usamos almacenamiento técnico para que el sitio funcione y, si aceptas, cookies de analítica (Google Analytics) para medirlo y mejorarlo y de publicidad (píxel de Meta) para mostrar nuestros anuncios a quien ya nos visitó. Consulta la",
+    privacy: "Política de privacidad",
+    and: "y la",
+    cookies: "Política de cookies",
+    necessary: ["Necesarias", "Imprescindibles para el funcionamiento del sitio. Siempre activas."],
+    analytics: ["Analítica", "Estadísticas de uso del sitio (Google Analytics)."],
+    marketing: ["Publicidad", "Medir y mostrar nuestros anuncios en Facebook e Instagram (píxel de Meta)."],
+    active: "Activas",
+    toggle: "Activar cookies de",
+    preferences: "Preferencias",
+    reject: "Rechazar",
+    save: "Guardar",
+    accept: "Aceptar",
+  },
+  en: {
+    title: "Your privacy matters to us",
+    intro:
+      "We use technical storage to make the site work and, if you accept, analytics cookies (Google Analytics) to measure and improve it and advertising cookies (Meta Pixel) to show our ads to past visitors. See our",
+    privacy: "Privacy Policy (in Spanish)",
+    and: "and",
+    cookies: "Cookie Policy (in Spanish)",
+    necessary: ["Necessary", "Required for the site to work. Always active."],
+    analytics: ["Analytics", "Site usage statistics (Google Analytics)."],
+    marketing: ["Advertising", "Measure and show our ads on Facebook and Instagram (Meta Pixel)."],
+    active: "Active",
+    toggle: "Allow cookies for",
+    preferences: "Preferences",
+    reject: "Reject",
+    save: "Save",
+    accept: "Accept",
+  },
+} as const;
 
 /**
  * El RGPD exige consentimiento previo en el EEE, Reino Unido y Suiza; fuera, la analítica
@@ -54,6 +95,7 @@ function readConsent(): StoredConsent | null {
 }
 
 export function ConsentBanner() {
+  const t = COPY[ENGLISH_PATH.test(usePathname() ?? "") ? "en" : "es"];
   const [mounted, setMounted] = React.useState(false);
   const [visible, setVisible] = React.useState(false);
   const [showPrefs, setShowPrefs] = React.useState(false);
@@ -67,7 +109,7 @@ export function ConsentBanner() {
       setPrefs(stored);
       setGranted(stored);
     } else if (!needsPriorConsent()) {
-      // Fuera de Europa: analítica y publicidad activas sin banner; se desactivan desde «Configurar cookies».
+      // Fuera de Europa: analítica y publicidad activas sin banner; se desactivan desde "Configurar cookies".
       setPrefs(ALL);
       setGranted(ALL);
     } else {
@@ -156,39 +198,36 @@ export function ConsentBanner() {
           className="fixed inset-x-4 bottom-4 z-[1000] mx-auto w-auto max-w-md animate-slide-up sm:inset-x-auto sm:right-6 sm:bottom-6"
         >
           <div className="overflow-hidden rounded-2xl border border-black/8 bg-white shadow-card-hover">
-            <div className="p-5 sm:p-6">
+            <div className="p-4 sm:p-6">
               <div className="flex items-center gap-3">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-crimson/8 text-crimson ring-1 ring-crimson/15">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-crimson/8 text-crimson ring-1 ring-crimson/15 sm:h-10 sm:w-10">
                   <Cookie className="h-5 w-5" />
                 </span>
                 <h2
                   id="cookie-title"
                   className="font-display text-lg font-semibold text-ivory"
                 >
-                  Tu privacidad nos importa
+                  {t.title}
                 </h2>
               </div>
 
               <p
                 id="cookie-desc"
-                className="mt-4 text-sm leading-relaxed text-ivory-dim"
+                className="mt-2 text-xs leading-5 text-ivory-dim sm:mt-4 sm:text-sm sm:leading-relaxed"
               >
-                Usamos almacenamiento técnico para que el sitio funcione y, con
-                tu permiso, cookies de analítica (Google Analytics) para medir y
-                mejorar la experiencia y de publicidad (píxel de Meta) para mostrar
-                nuestros anuncios a quien ya nos visitó. Consulta nuestra{" "}
+                {t.intro}{" "}
                 <Link
                   href="/privacidad"
                   className="font-semibold text-crimson underline underline-offset-2 transition-colors hover:text-crimson-dark"
                 >
-                  Política de Privacidad
+                  {t.privacy}
                 </Link>{" "}
-                y nuestra{" "}
+                {t.and}{" "}
                 <Link
                   href="/cookies"
                   className="font-semibold text-crimson underline underline-offset-2 transition-colors hover:text-crimson-dark"
                 >
-                  Política de cookies
+                  {t.cookies}
                 </Link>
                 .
               </p>
@@ -197,47 +236,49 @@ export function ConsentBanner() {
                 <div className="mt-5 grid gap-3">
                   <CategoryRow
                     icon={<ShieldCheck className="h-4 w-4" />}
-                    title="Necesarias"
-                    desc="Imprescindibles para el funcionamiento del sitio. Siempre activas."
-                    locked
+                    title={t.necessary[0]}
+                    desc={t.necessary[1]}
+                    locked={t.active}
                   />
                   <CategoryRow
                     icon={<BarChart3 className="h-4 w-4" />}
-                    title="Analítica"
-                    desc="Estadísticas de uso del sitio (Google Analytics)."
+                    title={t.analytics[0]}
+                    desc={t.analytics[1]}
+                    toggleLabel={t.toggle}
                     checked={prefs.analytics}
                     onToggle={() => setPrefs((p) => ({ ...p, analytics: !p.analytics }))}
                   />
                   <CategoryRow
                     icon={<Megaphone className="h-4 w-4" />}
-                    title="Publicidad"
-                    desc="Medir y mostrar nuestros anuncios en Facebook e Instagram (píxel de Meta)."
+                    title={t.marketing[0]}
+                    desc={t.marketing[1]}
+                    toggleLabel={t.toggle}
                     checked={prefs.marketing}
                     onToggle={() => setPrefs((p) => ({ ...p, marketing: !p.marketing }))}
                   />
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-3 flex items-center justify-between gap-3 sm:mt-6">
                 {!showPrefs ? (
                   <button
                     type="button"
                     onClick={() => setShowPrefs(true)}
-                    className="touch-manipulation order-2 text-sm font-semibold text-ivory-muted underline-offset-2 transition-colors hover:text-crimson hover:underline focus:outline-none focus:ring-2 focus:ring-crimson/30 sm:order-1"
+                    className="touch-manipulation py-2.5 text-sm font-semibold text-ivory-muted underline-offset-2 transition-colors hover:text-crimson hover:underline focus:outline-none focus:ring-2 focus:ring-crimson/30"
                   >
-                    Preferencias
+                    {t.preferences}
                   </button>
                 ) : (
                   <span className="hidden sm:block" />
                 )}
 
-                <div className="order-1 flex items-center gap-3 sm:order-2">
+                <div className="flex flex-1 items-center gap-2 sm:flex-none sm:gap-3">
                   <button
                     type="button"
                     onClick={() => persist(NONE)}
-                    className="touch-manipulation flex-1 rounded-xl border border-black/12 px-5 py-2.5 text-sm font-semibold text-ivory transition-colors hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-crimson/30 sm:flex-none"
+                    className="touch-manipulation flex-1 rounded-xl border border-black/12 px-3 py-2.5 sm:px-5 text-sm font-semibold text-ivory transition-colors hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-crimson/30 sm:flex-none"
                   >
-                    Rechazar
+                    {t.reject}
                   </button>
                   {showPrefs ? (
                     <button
@@ -245,15 +286,15 @@ export function ConsentBanner() {
                       onClick={() => persist(prefs)}
                       className="touch-manipulation flex-1 rounded-xl bg-crimson px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-crimson-light focus:outline-none focus:ring-2 focus:ring-crimson/40 sm:flex-none"
                     >
-                      Guardar
+                      {t.save}
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={() => persist(ALL)}
-                      className="touch-manipulation flex-1 rounded-xl bg-crimson px-6 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-crimson-light focus:outline-none focus:ring-2 focus:ring-crimson/40 sm:flex-none"
+                      className="touch-manipulation flex-1 rounded-xl bg-crimson px-3 py-2.5 sm:px-6 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-crimson-light focus:outline-none focus:ring-2 focus:ring-crimson/40 sm:flex-none"
                     >
-                      Aceptar
+                      {t.accept}
                     </button>
                   )}
                 </div>
@@ -272,13 +313,16 @@ function CategoryRow({
   desc,
   checked,
   locked,
+  toggleLabel,
   onToggle,
 }: {
   icon: React.ReactNode;
   title: string;
   desc: string;
   checked?: boolean;
-  locked?: boolean;
+  /** Texto de la etiqueta fija; si está, la categoría no se puede desactivar. */
+  locked?: string;
+  toggleLabel?: string;
   onToggle?: () => void;
 }) {
   return (
@@ -292,14 +336,14 @@ function CategoryRow({
       </div>
       {locked ? (
         <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-700">
-          <Check className="h-3 w-3" /> Activas
+          <Check className="h-3 w-3" /> {locked}
         </span>
       ) : (
         <button
           type="button"
           role="switch"
           aria-checked={checked}
-          aria-label={`Activar cookies de ${title}`}
+          aria-label={`${toggleLabel} ${title}`}
           onClick={onToggle}
           className={`relative mt-1 inline-flex h-6 w-11 shrink-0 touch-manipulation items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-crimson/30 ${
             checked ? "bg-crimson" : "bg-black/15"

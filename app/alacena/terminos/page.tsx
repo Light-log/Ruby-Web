@@ -214,7 +214,7 @@ export default function AlacenaTerminosPage() {
         </div>
 
         <div className="mb-10 border-b border-black/10 pb-8">
-          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
+          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
             Last updated / Última actualización: Nov 27, 2026
           </p>
           <h1 className="font-display text-4xl uppercase leading-tight text-ivory sm:text-5xl">

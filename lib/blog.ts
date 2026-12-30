@@ -18,7 +18,7 @@ export type BlogSection = {
 export type BlogPost = {
   slug: string;
   title: string;
-  /** <title> corto (≤ 50 car. + « | DEVRUBY»). Google corta hacia los 60; el H1 sigue siendo `title`. */
+  /** <title> corto (≤ 50 car. + " | DEVRUBY"). Google corta hacia los 60; el H1 sigue siendo `title`. */
   seoTitle?: string;
   description: string;
   eyebrow: string;
@@ -150,7 +150,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Tres señales de duplicación que se ven sin herramientas",
         paragraphs: [],
         list: [
-          "Alguien exporta a Excel cada semana para «cruzar» dos sistemas. Ese cruce manual es la integración que falta.",
+          "Alguien exporta a Excel cada semana para \"cruzar\" dos sistemas. Ese cruce manual es la integración que falta.",
           "Un cliente aparece con dos nombres distintos según el sistema, por ejemplo con y sin forma jurídica, y hay una persona que sabe cuál es cuál.",
           "El mismo cambio, como una dirección o un precio, hay que hacerlo en dos pantallas y a veces se olvida la segunda.",
         ],
@@ -223,7 +223,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Qué automatizar primero",
         paragraphs: [
           "Empieza por el bloque que hoy depende de una sola persona y que provoca reenvíos. Suele ser la conciliación o el envío a la asesoría. Son los pasos con reglas más claras, y por eso los más fáciles de automatizar con trazabilidad.",
-          "Deja para después la captura de facturas recibidas: es el bloque con más variabilidad de formatos y el que más excepciones genera. Automatizarlo primero produce la sensación de que «la automatización falla» cuando en realidad falla la entrada de datos.",
+          "Deja para después la captura de facturas recibidas: es el bloque con más variabilidad de formatos y el que más excepciones genera. Automatizarlo primero produce la sensación de que \"la automatización falla\" cuando en realidad falla la entrada de datos.",
         ],
       },
       {
@@ -268,7 +268,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Severidad genérica frente a impacto en tu contexto",
         paragraphs: [
-          "Un hallazgo marcado como «alto» por una herramienta puede ser irrelevante si el componente afectado no está expuesto, y uno «medio» puede ser urgente si permite leer datos de clientes desde una pantalla pública. La severidad genérica es un punto de partida, no una prioridad.",
+          "Un hallazgo marcado como \"alto\" por una herramienta puede ser irrelevante si el componente afectado no está expuesto, y uno \"medio\" puede ser urgente si permite leer datos de clientes desde una pantalla pública. La severidad genérica es un punto de partida, no una prioridad.",
           "Para cada hallazgo conviene responder tres preguntas: qué datos o funciones alcanza, desde dónde se puede explotar y qué haría falta para lograrlo. Con esas respuestas el orden del informe suele cambiar bastante.",
         ],
       },
@@ -811,7 +811,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: "Qué dicen los datos de 2025",
         paragraphs: [
-          "El informe «State of WordPress Security in 2026» de Patchstack contó 11.334 vulnerabilidades nuevas en el ecosistema WordPress durante 2025, un 42 % más que en 2024. El 91 % estaba en plugins y el 9 % en temas. En el núcleo de WordPress solo se registraron 6, y de prioridad baja.",
+          "El informe \"State of WordPress Security in 2026\" de Patchstack contó 11.334 vulnerabilidades nuevas en el ecosistema WordPress durante 2025, un 42 % más que en 2024. El 91 % estaba en plugins y el 9 % en temas. En el núcleo de WordPress solo se registraron 6, y de prioridad baja.",
           "Dos cifras del mismo informe explican por qué esto importa a una pyme: el 46 % de esas vulnerabilidades no tenía parche del desarrollador cuando se hizo pública, y la mediana ponderada hasta el primer intento de explotación fue de 5 horas.",
         ],
       },
@@ -887,7 +887,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Un dueño por campo, no solo por sistema",
         paragraphs: [
           "Decir que el CRM manda en los clientes se queda corto. El nombre comercial, el contacto y la fase de venta los cuida el equipo comercial en el CRM; el NIF, la dirección fiscal y la forma de pago, administración en el ERP. Si cada campo tiene un único sistema que lo escribe, la sincronización deja de pisarse a sí misma.",
-          "La otra pieza es el identificador común. Guarda el código del cliente del ERP en una ficha del CRM, y el identificador del CRM en el ERP. Casar registros por nombre o por correo funciona en una demo y falla con el primer «S.L.» que alguien escribe de otra forma. Si todavía no sabes cuántos duplicados tienes, empieza por nuestra guía para detectarlos antes de conectar nada.",
+          "La otra pieza es el identificador común. Guarda el código del cliente del ERP en una ficha del CRM, y el identificador del CRM en el ERP. Casar registros por nombre o por correo funciona en una demo y falla con el primer \"S.L.\" que alguien escribe de otra forma. Si todavía no sabes cuántos duplicados tienes, empieza por nuestra guía para detectarlos antes de conectar nada.",
         ],
       },
       {
@@ -966,7 +966,7 @@ export const blogPosts: BlogPost[] = [
         heading: "Qué pasa: una imagen subida puede escribir archivos en el servidor",
         paragraphs: [
           "El 4 de noviembre el equipo de Rails publicó las versiones 8.1.4.1 y 8.0.5.2, con 21 correcciones de seguridad: 1 crítica, 4 altas, 13 medias y 3 bajas. La crítica, GHSA-f3w6-w445-fwh9, permite que alguien que sube un archivo escriba archivos en el servidor y, si la aplicación los guarda en disco, también los lea.",
-          "Al adjuntar una imagen, Active Storage la analiza con ImageMagick sin limitar qué «coders» puede usar. Es el contenido del archivo el que elige el coder, y algunos (MSL, la familia Ghostscript, la indirección @archivo) leen o escriben otros archivos. El análisis se lanza al adjuntar: no hace falta pedir una miniatura ni una variante.",
+          "Al adjuntar una imagen, Active Storage la analiza con ImageMagick sin limitar qué \"coders\" puede usar. Es el contenido del archivo el que elige el coder, y algunos (MSL, la familia Ghostscript, la indirección @archivo) leen o escriben otros archivos. El análisis se lanza al adjuntar: no hace falta pedir una miniatura ni una variante.",
           "Tu aplicación está expuesta si se cumplen las tres condiciones siguientes:",
         ],
         list: [

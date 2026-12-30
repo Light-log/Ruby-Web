@@ -1,7 +1,7 @@
 /**
  * Fechas de fin de soporte de Rails y Ruby desde endoflife.date, con la copia
  * de lib/expiry.ts como respaldo. Compartido por el Rails Expiry Check y las
- * páginas «Rails X.Y end of life».
+ * páginas "Rails X.Y end of life".
  */
 import { type Cycle, type Product, FALLBACK } from "@/lib/expiry";
 

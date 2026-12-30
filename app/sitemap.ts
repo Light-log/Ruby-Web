@@ -8,7 +8,7 @@ import { usBlogPosts } from "@/lib/us-blog";
 
 /**
  * Fecha de publicación del contenido, no del build. Con `new Date()` cada deploy
- * marcaba las 26 URLs como «modificadas ahora», y Google acaba ignorando el
+ * marcaba las 26 URLs como "modificadas ahora", y Google acaba ignorando el
  * `lastmod` de un sitio que siempre dice lo mismo. Súbela al tocar el contenido.
  */
 const CONTENT_UPDATED = new Date("2026-10-03");
@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ...entry("/us/rails-expiry-check", 0.8, "weekly"), lastModified: new Date("2026-10-19") },
     { ...entry("/us/rails-8-0-end-of-life", 0.7, "weekly"), lastModified: new Date("2026-10-26") },
     { ...entry("/us/rails-7-2-end-of-life", 0.7, "weekly"), lastModified: new Date("2026-10-26") },
-    { ...entry("/recursos/plantilla-inventario", 0.8), lastModified: new Date("2026-10-19") },
+    { ...entry("/recursos/plantilla-inventario", 0.8), lastModified: new Date("2026-12-30") },
 
     {
       url: `${SITE_URL}/blog`,

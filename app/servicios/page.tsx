@@ -244,7 +244,7 @@ export default function ServiciosPage() {
 
           <FadeIn delay={0.05}>
             <Card className="mt-12 overflow-hidden p-0">
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Oportunidades por área de negocio">
                 <table className="w-full min-w-[36rem] border-collapse text-left">
                   <thead>
                     <tr className="bg-dark-200/60">

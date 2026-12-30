@@ -17,7 +17,7 @@ export type BlogCopy = {
   lang: "es" | "en";
   locale: "es-ES" | "en-US";
   ogLocale: "es_ES" | "en_US";
-  /** Migas de pan antes de «Blog»: la campaña de EE. UU. añade su hub. */
+  /** Migas de pan antes de "Blog": la campaña de EE. UU. añade su hub. */
   crumbs: { name: string; url: string }[];
   blogName: string;
   indexTitle: string;

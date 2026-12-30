@@ -26,7 +26,7 @@ function contar() {
 }
 
 /**
- * «¿Sin tiempo para Excel?»: barra que abre una ventana (<dialog> nativo: Esc, foco y fondo difuminado) con
+ * "¿Sin tiempo para Excel?": barra que abre una ventana (<dialog> nativo: Esc, foco y fondo difuminado) con
  * 4 preguntas de botones. La última respuesta abre WhatsApp con el mensaje armado. No se guarda nada.
  */
 export function SinTiempoExcel() {

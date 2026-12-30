@@ -53,7 +53,7 @@ El 2026-07-28 se verificó públicamente que las cinco rutas de España, `/agend
 
 ## Casos y activos disponibles
 
-- **RubyQ:** plataforma SaaS de atención omnicanal con IA; pública en `q.devruby.org`.
+- **RubyQ:** plataforma SaaS de atención omnicanal con IA; `q.devruby.org` no existe en el DNS desde diciembre de 2026 (comprobado el 30/12); la web solo ofrece pedir información.
 - **Ekono:** aplicación móvil publicada en Google Play.
 - **Obelium App, Altum Legal, ODAV, Titan Fitness:** productos listados en `/proyectos` con sus características públicas.
 - **Maintenance Check:** aplicación Windows para alertas persistentes, registro de acciones y mantenimiento en equipos médicos, conectada a panel web de equipos, QR/notificaciones, personal y empresa, disponible en [mcheck.devruby.org](https://mcheck.devruby.org/). Caso de éxito autorizado por el usuario, sin resultados cuantificados publicados.

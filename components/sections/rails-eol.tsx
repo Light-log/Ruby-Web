@@ -14,9 +14,9 @@ export type RailsEolProps = {
   heading: string;
   /** Párrafo de entrada, con las fechas clave en texto. */
   lead: string;
-  /** Viñetas de «What this means for your app». */
+  /** Viñetas de "What this means for your app". */
   meaning: string[];
-  /** Pasos de «What to do now»: [título, texto]. */
+  /** Pasos de "What to do now": [título, texto]. */
   steps: Array<[string, string]>;
   faqs: Array<[string, string]>;
 };
@@ -73,7 +73,7 @@ export async function RailsEolPage({ cycle, url, heading, lead, meaning, steps, 
 
       <section className="py-10 md:py-12"><div className="mx-auto max-w-5xl px-6">
         <h2 className="font-display text-3xl text-ivory">Rails security support end dates</h2>
-        <Card className="mt-6 overflow-x-auto p-0">
+        <Card className="mt-6 overflow-x-auto p-0" tabIndex={0} role="region" aria-label="Rails security support end dates">
           <table className="w-full min-w-[32rem] text-left text-sm">
             <thead className="text-ivory-muted"><tr><th className="px-6 py-4">Rails</th><th className="px-6 py-4">Bug fixes until</th><th className="px-6 py-4">Security patches until</th><th className="px-6 py-4">Latest patch</th></tr></thead>
             <tbody>{rails.map((c) => <tr key={c.cycle} className={`border-t border-black/8 text-ivory-dim ${c.cycle === cycle ? "bg-crimson/5" : ""}`}><td className="px-6 py-3 font-semibold text-ivory">{c.cycle}</td><td className="px-6 py-3">{c.support ? fmt(c.support) : "—"}</td><td className="px-6 py-3">{fmt(c.eol)}</td><td className="px-6 py-3">{c.latest}</td></tr>)}</tbody>

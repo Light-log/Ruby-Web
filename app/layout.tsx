@@ -107,7 +107,11 @@ function JsonLd() {
         logo: "https://devruby.org/logo.png",
         foundingDate: "2026-07-21",
         ...contact,
-        sameAs: ["https://www.linkedin.com/company/devruby"],
+        sameAs: [
+          "https://www.linkedin.com/company/devruby",
+          "https://clutch.co/profile/devruby",
+          "https://www.instagram.com/devruby.llc/",
+        ],
       },
       {
         "@type": "WebSite",

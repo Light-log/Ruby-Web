@@ -39,7 +39,7 @@ const sections: LegalSection[] = [
         </li>
         <li>
           <strong>Publicidad:</strong> identificadores de cookie del píxel de Meta,
-          páginas visitadas y acciones como pulsar «reservar» o enviar el
+          páginas visitadas y acciones como pulsar &quot;reservar&quot; o enviar el
           formulario, solo si aceptas las cookies de publicidad.
         </li>
         <li>
@@ -102,7 +102,7 @@ const sections: LegalSection[] = [
             <strong>Google Analytics 4</strong> (Google): analítica, con tu
             consentimiento previo en el Espacio Económico Europeo, Reino Unido y
             Suiza; en otros países se activa al entrar y puedes desactivarla en
-            «Configurar cookies».{" "}
+            &quot;Configurar cookies&quot;.{" "}
             <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
               Política de Google
             </a>
@@ -112,7 +112,7 @@ const sections: LegalSection[] = [
             <strong>Píxel de Meta</strong> (Meta Platforms): publicidad, con tu
             consentimiento previo en el Espacio Económico Europeo, Reino Unido y
             Suiza; en otros países se activa al entrar y puedes desactivarlo en
-            «Configurar cookies». En la recogida y envío de estos datos somos
+            &quot;Configurar cookies&quot;. En la recogida y envío de estos datos somos
             corresponsables con Meta; lo que Meta haga después con ellos lo
             decide Meta.{" "}
             <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noreferrer">

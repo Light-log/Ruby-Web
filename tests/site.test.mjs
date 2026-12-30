@@ -408,3 +408,52 @@ test("agent-ready: MCP server card points at a real read-only MCP endpoint", () 
   for (const method of ["initialize", "tools/list", "tools/call", "ping"]) assert.match(route, new RegExp(`"${method}"`));
   assert.match(fs.readFileSync("app/llms.txt/route.ts", "utf8"), /@\/lib\/llms/);
 });
+
+/** Textos de app, components y lib (fuente), para reglas que valen en todo el sitio. */
+function sources() {
+  return ["app", "components", "lib"].flatMap((dir) =>
+    fs.readdirSync(dir, { recursive: true })
+      .filter((f) => /\.tsx?$/.test(f))
+      .map((f) => [`${dir}/${f}`, fs.readFileSync(`${dir}/${f}`, "utf8")])
+  );
+}
+
+test("brand: one legal name, no angle quotes, no promises we cannot staff", () => {
+  for (const [file, text] of sources()) {
+    assert.doesNotMatch(text, /[«»]/, file);
+    assert.doesNotMatch(text, /24\/7/, file);
+    assert.doesNotMatch(text, /consultoraruby@/, file);
+    // "Consultora Ruby" solo como nombre anterior de DEVRUBY LLC.
+    assert.doesNotMatch(text.replaceAll("antes Consultora Ruby", ""), /Consultora\s+Ruby/, file);
+  }
+  const layout = fs.readFileSync("app/layout.tsx", "utf8");
+  for (const url of ["linkedin.com/company/devruby", "clutch.co/profile/devruby", "instagram.com/devruby.llc"]) assert.ok(layout.includes(url), url);
+});
+
+test("every response carries the basic security headers", async () => {
+  const { default: config } = await import("../next.config.mjs");
+  const all = (await config.headers()).find((h) => h.source === "/:path*").headers;
+  const value = (key) => all.find((h) => h.key === key)?.value;
+  assert.equal(value("X-Content-Type-Options"), "nosniff");
+  assert.equal(value("X-Frame-Options"), "SAMEORIGIN");
+  assert.equal(value("Referrer-Policy"), "strict-origin-when-cross-origin");
+  assert.match(value("Strict-Transport-Security"), /max-age=31536000/);
+});
+
+test("the inventory template page no longer advertises the closed download", () => {
+  for (const file of ["app/recursos/plantilla-inventario/page.tsx", "components/tools/descarga-plantilla.tsx"]) {
+    assert.doesNotMatch(fs.readFileSync(file, "utf8"), /25\/10|Descargar ahora|cuenta atrás/i, file);
+  }
+});
+
+test("scrollable tables are reachable with the keyboard", () => {
+  for (const [file, text] of sources()) {
+    for (const [tag] of text.matchAll(/<\w+[^>]*overflow-x-auto[^>]*>/g)) assert.match(tag, /tabIndex=\{0\}/, `${file}: ${tag}`);
+  }
+});
+
+test("cookie banner speaks English on the English pages", () => {
+  const banner = fs.readFileSync("components/ui/consent-banner.tsx", "utf8");
+  assert.match(banner, /usePathname/);
+  for (const text of ["Your privacy matters", "Accept", "Reject"]) assert.ok(banner.includes(text), text);
+});

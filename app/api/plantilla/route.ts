@@ -1,4 +1,4 @@
-// Descarga de la plantilla con fecha de cierre real: la cuenta atrás de la página no es decorativa.
+// Descarga de la plantilla, cerrada desde FIN_DESCARGA: los enlaces antiguos reciben un 410 con la explicación.
 import { NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import path from "node:path";

@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 export const metadata: Metadata = {
   title: "Política de Privacidad - Ekono",
   description:
-    "Política de privacidad de Ekono, aplicación de finanzas personales desarrollada por Consultora Ruby.",
+    "Política de privacidad de Ekono, aplicación de finanzas personales desarrollada por DEVRUBY LLC.",
   robots: {
     index: false,
     follow: false,
@@ -27,7 +27,7 @@ const sections = [
     body: (
       <p>
         <strong>Ekono</strong> es una aplicación de finanzas personales
-        desarrollada por <strong>Consultora Ruby</strong>. Esta política explica
+        desarrollada por <strong>DEVRUBY LLC</strong> (antes Consultora Ruby). Esta política explica
         qué información se maneja y cómo se protege tu privacidad. Ekono está
         diseñada con un principio simple: <strong>tus datos financieros se
         almacenan únicamente en tu dispositivo y no se envían a ningún servidor
@@ -170,7 +170,7 @@ const sections = [
     body: (
       <ul>
         <li>
-          <strong>Empresa:</strong> Consultora Ruby
+          <strong>Empresa:</strong> DEVRUBY LLC
         </li>
         <li>
           <strong>Correo:</strong>{" "}
@@ -180,7 +180,7 @@ const sections = [
           <strong>Aplicación:</strong> Ekono
         </li>
         <li>
-          <strong>País:</strong> Venezuela
+          <strong>País:</strong> Estados Unidos (Nuevo México)
         </li>
       </ul>
     ),
@@ -212,28 +212,28 @@ export default function PoliticasEkonoPage() {
             <div className="mt-2 flex items-center gap-2">
               <Image
                 src="/logo-mark.webp"
-                alt="Consultora Ruby"
+                alt="DEVRUBY"
                 width={18}
                 height={18}
                 className="rounded-md"
               />
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-crimson">
-                por Consultora Ruby
+                por DEVRUBY
               </span>
             </div>
           </div>
         </div>
 
         <div className="mb-10 border-b border-black/10 pb-8">
-          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/50 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
-            Última actualización: 31 de mayo de 2026
+          <p className="mb-3 inline-flex rounded-full border border-crimson/20 bg-crimson/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-crimson-dark">
+            Última actualización: 30 de diciembre de 2026
           </p>
           <h1 className="font-display text-4xl uppercase leading-tight text-ivory sm:text-5xl">
             Política de Privacidad
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-7 text-ivory-dim">
             Documento de privacidad para Ekono, aplicación de finanzas personales
-            desarrollada por Consultora Ruby. Tus datos se quedan en tu teléfono.
+            desarrollada por DEVRUBY LLC. Tus datos se quedan en tu teléfono.
           </p>
         </div>
 
@@ -254,7 +254,7 @@ export default function PoliticasEkonoPage() {
         </Card>
 
         <footer className="py-8 text-center text-xs text-ivory-muted">
-          &copy; 2026 Consultora Ruby. Todos los derechos reservados.
+          &copy; 2026 DEVRUBY LLC. Todos los derechos reservados.
         </footer>
       </section>
     </main>

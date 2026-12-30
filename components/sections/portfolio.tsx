@@ -49,7 +49,7 @@ const projects: Project[] = [
     tags: ["SaaS", "IA", "Omnicanal", "No-Code"],
     image: "/RubyQ-refined.webp",
     ctaHref: "/contacto",
-    ctaLabel: "Solicitar demo",
+    ctaLabel: "Pedir información",
   },
   {
     title: "Ekono",

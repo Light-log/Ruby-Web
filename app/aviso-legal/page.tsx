@@ -95,8 +95,8 @@ const sections: LegalSection[] = [
     title: "6. Soporte posterior a la entrega",
     body: (
       <p>
-        El soporte técnico 24/7 posterior a la entrega se presta según el plan
-        contratado, que fija su duración, canales, tiempos de respuesta y
+        El soporte técnico posterior a la entrega se presta según el plan
+        contratado, que fija su duración, horario, canales, tiempos de respuesta y
         sistemas cubiertos. Las consultas comerciales se responden en menos de 24 horas en días
         laborables.
       </p>

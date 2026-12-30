@@ -37,7 +37,7 @@ const sections: LegalSection[] = [
   {
     title: "2. Cookies que usamos",
     body: (
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Cookies que usamos">
         <table className="min-w-[36rem] text-sm">
           <thead>
             <tr>

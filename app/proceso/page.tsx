@@ -94,7 +94,7 @@ const steps = [
       "Documentación técnica y de usuario",
       "Capacitación al equipo",
       "Monitoreo y alertas configuradas",
-      "Soporte técnico 24/7 post-entrega según plan contratado",
+      "Soporte técnico post-entrega según plan contratado",
     ],
     duration: "Según la entrega y soporte contratado",
     deliverable: "Sistema, documentación y traspaso acordados",
